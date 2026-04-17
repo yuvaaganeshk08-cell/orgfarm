@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowQuest — Learn Organic Farming</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --soil: #1a0f00;
+    --bark: #2d1a00;
+    --leaf: #1a3a1a;
+    --sprout: #2d6e2d;
+    --lime: #5cb85c;
+    --glow: #7fff00;
+    --sun: #f5c518;
+    --cream: #fdf6e3;
+    --mist: rgba(124,255,0,0.08);
+    --gold: #e8a000;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--soil);
+    color: var(--cream);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  #cursor {
+    width: 22px; height: 22px;
+    border: 2px solid var(--glow);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.12s ease, background 0.2s;
+    mix-blend-mode: screen;
+  }
+  #cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--glow);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.06s;
+  }
+  body:has(button:hover) #cursor,
+  body:has(.card:hover) #cursor { transform: scale(1.8); background: rgba(124,255,0,0.15); }
+
+  /* ── PARTICLES ── */
+  #particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .particle {
+    position: absolute;
+    font-size: 1.1rem;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ── HUD BAR ── */
+  #hud {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(10,5,0,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(124,255,0,0.2);
+    padding: 10px 28px;
+    display: flex; align-items: center; gap: 18px;
+    z-index: 100;
+  }
+  #hud .logo { font-family: 'Fredoka One'; font-size: 1.4rem; color: var(--glow); letter-spacing: 1px; }
+  #hud .logo span { color: var(--sun); }
+  #xp-wrap { flex: 1; max-width: 320px; }
+  #xp-label { font-size: 0.72rem; font-weight: 800; color: var(--glow); letter-spacing: 1px; text-transform: uppercase; }
+  #xp-bar-bg { background: rgba(255,255,255,0.08); border-radius: 20px; height: 10px; margin-top: 4px; overflow: hidden; }
+  #xp-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--lime), var(--glow)); border-radius: 20px; transition: width 0.8s cubic-bezier(.4,2,.6,1); box-shadow: 0 0 10px var(--glow); }
+  #level-badge {
+    background: linear-gradient(135deg, var(--sun), var(--gold));
+    color: #000; font-family: 'Fredoka One'; font-size: 0.9rem;
+    padding: 4px 14px; border-radius: 20px;
+    box-shadow: 0 0 16px rgba(245,197,24,0.5);
+  }
+  #coins { display: flex; align-items: center; gap: 5px; font-weight: 800; color: var(--sun); font-size: 0.95rem; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 100px 20px 60px;
+    background: radial-gradient(ellipse at 50% 70%, rgba(45,110,45,0.25) 0%, transparent 70%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(124,255,0,0.12);
+    border: 1px solid rgba(124,255,0,0.3);
+    color: var(--glow); font-size: 0.78rem; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 30px;
+    margin-bottom: 24px;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(124,255,0,0.3); }
+    50%      { box-shadow: 0 0 0 10px rgba(124,255,0,0); }
+  }
+
+  #hero h1 {
+    font-family: 'Fredoka One';
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 1.05;
+    background: linear-gradient(135deg, var(--glow) 0%, #a8ff78 40%, var(--sun) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    animation: heroEntry 1s cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes heroEntry {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  #hero p {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(253,246,227,0.7); max-width: 560px;
+    margin: 0 auto 36px;
+    animation: heroEntry 1s 0.2s both;
+  }
+
+  .btn-start {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--lime), var(--glow));
+    color: #000; font-family: 'Fredoka One'; font-size: 1.2rem;
+    padding: 16px 40px; border-radius: 50px; border: none;
+    cursor: pointer; position: relative; overflow: hidden;
+    box-shadow: 0 0 30px rgba(124,255,0,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: heroEntry 1s 0.4s both;
+    text-decoration: none;
+  }
+  .btn-start:hover { transform: scale(1.06) translateY(-2px); box-shadow: 0 0 50px rgba(124,255,0,0.6); }
+  .btn-start::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.25));
+    border-radius: 50px;
+  }
+
+  /* ── ANIMATED PLANT ── */
+  .hero-plant {
+    margin: 40px auto 0;
+    font-size: 5rem;
+    animation: sway 3s ease-in-out infinite, heroEntry 1s 0.5s both;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(92,184,92,0.5));
+  }
+  @keyframes sway {
+    0%,100% { transform: rotate(-4deg) scale(1); }
+    50%      { transform: rotate(4deg) scale(1.05); }
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+    padding: 30px 20px;
+    background: rgba(255,255,255,0.03);
+    border-top: 1px solid rgba(124,255,0,0.1);
+    border-bottom: 1px solid rgba(124,255,0,0.1);
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Fredoka One'; font-size: 2rem; color: var(--glow); }
+  .stat-label { font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; color: rgba(253,246,227,0.5); }
+
+  /* ── SECTION SHARED ── */
+  section { position: relative; z-index: 1; padding: 80px 20px; max-width: 1100px; margin: 0 auto; }
+  .section-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--sun);
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-family: 'Fredoka One'; font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 12px; color: var(--cream);
+  }
+  h2 span { color: var(--glow); }
+  .sub { color: rgba(253,246,227,0.6); max-width: 560px; margin-bottom: 48px; font-size: 1rem; line-height: 1.7; }
+
+  /* ── MODULES / CARDS ── */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--bark);
+    border: 1px solid rgba(124,255,0,0.12);
+    border-radius: 20px; padding: 28px;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(.22,1,.36,1), box-shadow 0.3s, border-color 0.3s;
+    opacity: 0; transform: translateY(30px);
+  }
+  .card.visible { animation: cardIn 0.6s cubic-bezier(.22,1,.36,1) forwards; }
+  @keyframes cardIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(124,255,0,0.1); border-color: rgba(124,255,0,0.35); }
+  .card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(124,255,0,0.06), transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-icon { font-size: 2.5rem; margin-bottom: 14px; display: block; }
+  .card-title { font-family: 'Fredoka One'; font-size: 1.3rem; margin-bottom: 8px; color: var(--cream); }
+  .card-desc { font-size: 0.88rem; color: rgba(253,246,227,0.6); line-height: 1.6; margin-bottom: 18px; }
+  .card-xp {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(124,255,0,0.12); color: var(--glow);
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 1px;
+    padding: 4px 12px; border-radius: 20px;
+  }
+  .card-locked { position: absolute; inset: 0; background: rgba(10,5,0,0.7); border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .card-locked .lock-icon { font-size: 2rem; }
+  .card-locked p { font-size: 0.8rem; color: rgba(253,246,227,0.5); }
+  .progress-mini { background: rgba(255,255,255,0.08); border-radius: 10px; height: 6px; margin-top: 14px; overflow: hidden; }
+  .progress-mini-fill { height: 100%; background: linear-gradient(90deg, var(--lime), var(--glow)); border-radius: 10px; transition: width 1.2s ease; }
+
+  /* ── QUIZ SECTION ── */
+  #quiz-section { max-width: 700px; }
+  .quiz-card {
+    background: var(--bark);
+    border: 1px solid rgba(124,255,0,0.15);
+    border-radius: 24px; padding: 36px;
+    position: relative; overflow: hidden;
+  }
+  .quiz-q { font-family: 'Fredoka One'; font-size: 1.5rem; margin-bottom: 28px; line-height: 1.3; }
+  .quiz-options { display: grid; gap: 12px; }
+  .quiz-opt {
+    background: rgba(255,255,255,0.04);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 14px 20px;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; text-align: left;
+    transition: all 0.2s; color: var(--cream);
+  }
+  .quiz-opt:hover { background: rgba(124,255,0,0.08); border-color: rgba(124,255,0,0.4); transform: translateX(4px); }
+  .quiz-opt.correct { background: rgba(92,184,92,0.2); border-color: var(--lime); color: var(--glow); }
+  .quiz-opt.wrong { background: rgba(220,53,69,0.15); border-color: #dc3545; color: #ff6b6b; }
+  .quiz-feedback {
+    margin-top: 20px; padding: 14px 20px; border-radius: 12px;
+    font-weight: 700; display: none; font-size: 0.95rem;
+  }
+  .quiz-feedback.show { display: block; animation: popIn 0.3s cubic-bezier(.22,1,.36,1); }
+  .quiz-feedback.correct { background: rgba(92,184,92,0.15); color: var(--glow); border: 1px solid rgba(92,184,92,0.3); }
+  .quiz-feedback.wrong { background: rgba(220,53,69,0.12); color: #ff6b6b; border: 1px solid rgba(220,53,69,0.3); }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .quiz-next {
+    margin-top: 20px; display: none;
+    background: linear-gradient(135deg, var(--lime), var(--glow));
+    color: #000; font-family: 'Fredoka One'; font-size: 1rem;
+    padding: 12px 32px; border-radius: 30px; border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 20px rgba(124,255,0,0.3);
+  }
+  .quiz-next:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(124,255,0,0.5); }
+  .quiz-next.show { display: inline-block; animation: popIn 0.3s both; }
+  #quiz-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .q-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.15); transition: background 0.3s, transform 0.3s; }
+  .q-dot.done { background: var(--glow); transform: scale(1.2); box-shadow: 0 0 8px var(--glow); }
+  .q-dot.active { background: var(--sun); transform: scale(1.3); box-shadow: 0 0 8px var(--sun); }
+
+  /* ── TIPS TICKER ── */
+  .ticker-wrap {
+    overflow: hidden;
+    background: rgba(124,255,0,0.06);
+    border-top: 1px solid rgba(124,255,0,0.15);
+    border-bottom: 1px solid rgba(124,255,0,0.15);
+    padding: 12px 0;
+  }
+  .ticker {
+    display: inline-flex; gap: 80px;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--glow);
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker span { opacity: 0.6; }
+  .ticker strong { color: var(--sun); }
+
+  /* ── FACTS CAROUSEL ── */
+  .facts-wrap { position: relative; overflow: hidden; border-radius: 24px; }
+  .facts-track { display: flex; transition: transform 0.6s cubic-bezier(.22,1,.36,1); }
+  .fact-slide {
+    min-width: 100%;
+    background: var(--bark);
+    border: 1px solid rgba(124,255,0,0.15);
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+  }
+  .fact-slide .fact-icon { font-size: 4rem; margin-bottom: 20px; display: block; }
+  .fact-slide h3 { font-family: 'Fredoka One'; font-size: 1.8rem; color: var(--glow); margin-bottom: 12px; }
+  .fact-slide p { color: rgba(253,246,227,0.7); font-size: 1rem; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+  .fact-nav { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
+  .fact-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: background 0.3s, transform 0.3s; border: none; }
+  .fact-dot.active { background: var(--glow); transform: scale(1.4); box-shadow: 0 0 8px var(--glow); }
+
+  /* ── ACHIEVEMENT TOASTS ── */
+  #toast-area { position: fixed; bottom: 30px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+  .toast {
+    background: var(--bark); border: 1px solid rgba(124,255,0,0.3);
+    border-radius: 16px; padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px;
+    min-width: 240px; max-width: 320px;
+    animation: toastIn 0.5s cubic-bezier(.22,1,.36,1) both, toastOut 0.5s 3.5s both;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px rgba(124,255,0,0.1);
+  }
+  @keyframes toastIn { from { opacity:0; transform: translateX(40px); } to { opacity:1; transform:translateX(0); } }
+  @keyframes toastOut { to { opacity:0; transform: translateX(40px); } }
+  .toast-icon { font-size: 1.8rem; }
+  .toast-body { flex:1; }
+  .toast-title { font-weight: 800; font-size: 0.85rem; color: var(--glow); }
+  .toast-desc { font-size: 0.75rem; color: rgba(253,246,227,0.6); margin-top: 2px; }
+
+  /* ── XP POPUP ── */
+  .xp-popup {
+    position: fixed; pointer-events: none; z-index: 300;
+    font-family: 'Fredoka One'; font-size: 1.5rem; color: var(--glow);
+    text-shadow: 0 0 12px var(--glow);
+    animation: xpFloat 1.4s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  @keyframes xpFloat {
+    0%   { opacity: 1; transform: translateY(0) scale(1); }
+    80%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-80px) scale(1.3); }
+  }
+
+  /* ── TECHNIQUES SECTION ── */
+  .techniques-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .tech-card {
+    background: var(--bark); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; padding: 24px; text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+    opacity: 0; transform: scale(0.9);
+  }
+  .tech-card.visible { animation: techIn 0.5s cubic-bezier(.22,1,.36,1) forwards; }
+  @keyframes techIn { to { opacity: 1; transform: scale(1); } }
+  .tech-card:hover { transform: scale(1.05) rotate(-1deg); border-color: rgba(124,255,0,0.3); }
+  .tech-card .tech-icon { font-size: 2.8rem; margin-bottom: 12px; }
+  .tech-card h4 { font-family: 'Fredoka One'; font-size: 1.05rem; margin-bottom: 6px; }
+  .tech-card p { font-size: 0.78rem; color: rgba(253,246,227,0.55); line-height: 1.6; }
+
+  /* ── GROW TIMELINE ── */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before { content: ''; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--glow), var(--sun), transparent); }
+  .t-item { position: relative; margin-bottom: 36px; opacity: 0; transform: translateX(-20px); }
+  .t-item.visible { animation: slideIn 0.5s cubic-bezier(.22,1,.36,1) forwards; }
+  @keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
+  .t-dot { position: absolute; left: -34px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--glow); box-shadow: 0 0 10px var(--glow); }
+  .t-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sun); margin-bottom: 4px; }
+  .t-title { font-family: 'Fredoka One'; font-size: 1.2rem; margin-bottom: 6px; }
+  .t-desc { font-size: 0.88rem; color: rgba(253,246,227,0.6); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 50px 20px;
+    border-top: 1px solid rgba(124,255,0,0.1);
+    font-size: 0.82rem; color: rgba(253,246,227,0.3);
+  }
+  footer strong { color: var(--glow); }
+
+  /* ── SCROLL REVEAL base ── */
+  .reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── GROWING PROGRESS ── */
+  .grow-stages { display: flex; align-items: flex-end; justify-content: center; gap: 20px; padding: 40px 0; }
+  .stage { text-align: center; flex: 1; max-width: 120px; }
+  .stage-plant { font-size: 2.5rem; transition: transform 0.4s, filter 0.4s; cursor: pointer; display: block; }
+  .stage-plant:hover { transform: scale(1.3) rotate(-5deg); filter: drop-shadow(0 0 16px rgba(92,184,92,0.8)); }
+  .stage-name { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: rgba(253,246,227,0.5); margin-top: 8px; }
+  .stage-bar { background: rgba(255,255,255,0.08); height: 6px; border-radius: 10px; margin-top: 8px; overflow: hidden; }
+  .stage-fill { height: 100%; background: linear-gradient(90deg, var(--lime), var(--glow)); border-radius: 10px; }
+
+  /* responsive */
+  @media(max-width:600px){
+    .stats-strip { gap: 20px; }
+    #hud .logo { font-size: 1rem; }
+    .quiz-card { padding: 24px 18px; }
+    .fact-slide { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="logo">🌿 Grow<span>Quest</span></div>
+  <div id="xp-wrap">
+    <div id="xp-label">⚡ XP — <span id="xp-num">0</span> / 1000</div>
+    <div id="xp-bar-bg"><div id="xp-bar"></div></div>
+  </div>
+  <div id="level-badge">🌱 Lv <span id="level-num">1</span></div>
+  <div id="coins">🪙 <span id="coins-num">0</span></div>
+</div>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-badge">🎮 Interactive Learning • Earn XP • Level Up</div>
+  <h1>Master Organic<br>Farming</h1>
+  <p>Level up your knowledge, earn XP, unlock secrets of sustainable farming — one quest at a time. 🌍</p>
+  <a href="#modules" class="btn-start">🚀 Start Your Journey</a>
+  <span class="hero-plant">🌱</span>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat"><div class="stat-num" data-count="8">0</div><div class="stat-label">Learning Modules</div></div>
+  <div class="stat"><div class="stat-num" data-count="40">0</div><div class="stat-label">Fun Facts</div></div>
+  <div class="stat"><div class="stat-num" data-count="12">0</div><div class="stat-label">Quiz Challenges</div></div>
+  <div class="stat"><div class="stat-num" data-count="5">0</div><div class="stat-label">Achievements</div></div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker-inner"></div>
+</div>
+
+<!-- MODULES -->
+<section id="modules" style="max-width:1100px;margin:0 auto;">
+  <div class="reveal">
+    <div class="section-tag">📚 Your Quest Map</div>
+    <h2>Choose Your <span>Mission</span></h2>
+    <p class="sub">Each module unlocks new knowledge and rewards you with XP. Complete them all to master organic farming!</p>
+  </div>
+  <div class="modules-grid" id="modules-grid"></div>
+</section>
+
+<!-- GROW TIMELINE -->
+<section style="max-width:800px;margin:0 auto;">
+  <div class="reveal">
+    <div class="section-tag">🌱 Plant Life Cycle</div>
+    <h2>Watch Your <span>Crop Grow</span></h2>
+    <p class="sub">Click on a stage to learn more about each phase of organic plant growth.</p>
+  </div>
+  <div class="grow-stages" id="grow-stages"></div>
+  <div id="stage-info" style="background:var(--bark);border:1px solid rgba(124,255,0,0.15);border-radius:16px;padding:24px;margin-top:20px;display:none;" class="reveal">
+    <h4 id="stage-title" style="font-family:'Fredoka One';font-size:1.3rem;margin-bottom:8px;color:var(--glow)"></h4>
+    <p id="stage-desc" style="font-size:0.9rem;color:rgba(253,246,227,0.7);line-height:1.7;"></p>
+  </div>
+</section>
+
+<!-- TECHNIQUES -->
+<section>
+  <div class="reveal">
+    <div class="section-tag">🔬 Core Techniques</div>
+    <h2>Essential <span>Skills</span></h2>
+    <p class="sub">Master these fundamental organic farming techniques to maximize your yield naturally.</p>
+  </div>
+  <div class="techniques-grid" id="tech-grid"></div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz-section">
+  <div class="reveal">
+    <div class="section-tag">🧠 Knowledge Check</div>
+    <h2>Test Your <span>Skills</span></h2>
+    <p class="sub">Answer correctly to earn XP and unlock achievements!</p>
+  </div>
+  <div id="quiz-progress"></div>
+  <div class="quiz-card" id="quiz-card">
+    <p class="quiz-q" id="quiz-q"></p>
+    <div class="quiz-options" id="quiz-opts"></div>
+    <div class="quiz-feedback" id="quiz-fb"></div>
+    <button class="quiz-next" id="quiz-next" onclick="nextQuestion()">Next Question →</button>
+  </div>
+  <div id="quiz-done" style="display:none;text-align:center;padding:40px;">
+    <div style="font-size:5rem;margin-bottom:16px;">🏆</div>
+    <h3 style="font-family:'Fredoka One';font-size:2rem;color:var(--glow);margin-bottom:12px;">Quest Complete!</h3>
+    <p style="color:rgba(253,246,227,0.6);margin-bottom:24px;">You've mastered the quiz. Keep growing!</p>
+    <button class="btn-start" onclick="restartQuiz()" style="font-size:1rem;padding:12px 32px;">🔄 Play Again</button>
+  </div>
+</section>
+
+<!-- FACTS CAROUSEL -->
+<section style="max-width:720px;margin:0 auto;">
+  <div class="reveal">
+    <div class="section-tag">💡 Did You Know?</div>
+    <h2>Organic <span>Fun Facts</span></h2>
+  </div>
+  <div class="facts-wrap reveal">
+    <div class="facts-track" id="facts-track"></div>
+  </div>
+  <div class="fact-nav" id="fact-nav"></div>
+</section>
+
+<!-- GROW JOURNEY TIMELINE -->
+<section style="max-width:700px;margin:0 auto;">
+  <div class="reveal">
+    <div class="section-tag">🗓 Your Journey</div>
+    <h2>The <span>Organic Path</span></h2>
+  </div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>🌿 <strong>GrowQuest</strong> — Learn, Grow, Thrive | Capstone Project 2025</p>
+  <p style="margin-top:8px;">Organic farming is not just a method — it's a movement. 🌍</p>
+</footer>
+
+<!-- TOAST AREA -->
+<div id="toast-area"></div>
+
+<script>
+// ────────────────────────────────
+//  DATA
+// ────────────────────────────────
+const modules = [
+  { icon:'🌱', title:'Soil Health Basics', desc:'Discover the living ecosystem beneath your feet. Learn how to build rich, fertile soil without chemicals.', xp:100, progress:85, unlocked:true },
+  { icon:'💧', title:'Water Conservation', desc:'Master rainwater harvesting, drip irrigation, and smart watering schedules for zero waste.', xp:120, progress:60, unlocked:true },
+  { icon:'🐛', title:'Natural Pest Control', desc:'Deploy beneficial insects, neem oil, and companion planting to keep pests away naturally.', xp:150, progress:40, unlocked:true },
+  { icon:'🌻', title:'Companion Planting', desc:'Learn which plants are best friends and which are rivals. Build a garden that protects itself!', xp:130, progress:20, unlocked:true },
+  { icon:'♻️', title:'Composting Mastery', desc:'Turn kitchen scraps into black gold. The art and science of making perfect compost.', xp:110, progress:0, unlocked:true },
+  { icon:'🌾', title:'Crop Rotation Magic', desc:'Rotate your crops strategically to naturally replenish nutrients and break pest cycles.', xp:140, progress:0, unlocked:true },
+  { icon:'🌿', title:'Herbal Allies', desc:'Grow herbs that repel pests, attract pollinators, and boost the health of surrounding crops.', xp:160, progress:0, unlocked:false },
+  { icon:'📊', title:'Farm Planning Pro', desc:'Design your seasonal planting calendar, track yields, and optimize your organic farm layout.', xp:200, progress:0, unlocked:false },
+];
+
+const techniques = [
+  { icon:'🪱', name:'Vermicomposting', desc:'Use worms to break down organic matter into ultra-rich castings.' },
+  { icon:'🌿', name:'Green Manures', desc:'Grow nitrogen-fixing plants then till them in to enrich soil.' },
+  { icon:'🍂', name:'Mulching', desc:'Layer organic matter to retain moisture and suppress weeds.' },
+  { icon:'🐝', name:'Pollinator Gardens', desc:'Attract bees and butterflies to boost your yields naturally.' },
+  { icon:'💦', name:'Drip Irrigation', desc:'Deliver water directly to roots — 60% less water used.' },
+  { icon:'🌡️', name:'Soil Testing', desc:'Know your pH and nutrient levels before you plant anything.' },
+  { icon:'🌱', name:'Cover Cropping', desc:'Protect bare soil between seasons with quick-growing covers.' },
+  { icon:'🍄', name:'Mycorrhizal Networks', desc:'Harness fungal networks to help plants share nutrients.' },
+];
+
+const quizData = [
+  { q: 'Which of these is a natural nitrogen source for organic farming?', opts:['Synthetic urea','Compost','Bleach','Motor oil'], ans:1, explain:'Compost is rich in nitrogen and other nutrients. It feeds soil microbes and plants naturally! 🌿' },
+  { q: 'What is crop rotation primarily used for?', opts:['Decorating the farm','Preventing soil nutrient depletion','Watering crops faster','Making farming look nice'], ans:1, explain:'Rotating crops breaks pest cycles and replenishes nutrients used by the previous crop. Smart farming! 🔄' },
+  { q: 'Which insect is a natural predator used in organic pest control?', opts:['Aphid','Whitefly','Ladybug','Locust'], ans:2, explain:'Ladybugs are nature\'s pest controllers — one ladybug can eat up to 5,000 aphids in its lifetime! 🐞' },
+  { q: 'What does "companion planting" mean?', opts:['Planting with a friend','Growing plants that benefit each other','Planting only one crop','Watering twice a day'], ans:1, explain:'Tomatoes + basil = perfect companions! Some plants repel pests or attract pollinators for their neighbors. 🌻' },
+  { q: 'Which is NOT an organic soil amendment?', opts:['Bone meal','Seaweed extract','Synthetic NPK fertilizer','Wood ash'], ans:2, explain:'Synthetic NPK is a chemical fertilizer. Organic amendments come from natural, biological sources only! 🌱' },
+];
+
+const facts = [
+  { icon:'🌍', title:'1 Teaspoon of Soil', desc:'Contains more microorganisms than there are people on Earth. One gram of healthy soil harbors up to 1 billion bacteria!' },
+  { icon:'🐝', title:'Bees Are Superstars', desc:'One third of all food we eat exists because of bee pollination. Organic farms support 50% more bee species than conventional farms.' },
+  { icon:'💧', title:'Water Savings', desc:'Organic farms use up to 45% less energy and significantly less water than conventional farms through smart soil management.' },
+  { icon:'🌱', title:'Carbon Sequestration', desc:'Organic soil can store 26% more carbon than conventional soil, helping fight climate change one field at a time.' },
+  { icon:'🍅', title:'Nutrient Boost', desc:'Studies show organic fruits and vegetables can contain up to 68% more antioxidants than conventionally grown produce.' },
+  { icon:'🔬', title:'Ancient Science', desc:'Organic farming is not new — humans have been farming organically for over 12,000 years. The chemical era only began in the 1940s.' },
+];
+
+const timelineData = [
+  { label:'Week 1–2', title:'Soil Preparation', desc:'Test soil pH, add compost, and till carefully. Build the living foundation for your organic garden.' },
+  { label:'Week 3–4', title:'Seed Selection & Starting', desc:'Choose open-pollinated, non-GMO seeds. Start indoors if needed, maintaining 20–25°C for germination.' },
+  { label:'Week 5–8', title:'Transplanting & Companion Planting', desc:'Move seedlings outdoors after hardening off. Plant companions like marigolds and basil around crops.' },
+  { label:'Week 9–16', title:'Maintenance & Monitoring', desc:'Water at roots, mulch heavily, scout for pests weekly, apply neem oil if needed, and side-dress with compost tea.' },
+  { label:'Week 17+', title:'Harvest & Soil Renewal', desc:'Harvest at peak ripeness. After harvest, plant a cover crop to restore soil and prep for the next season.' },
+];
+
+const stageData = [
+  { emoji:'🌰', name:'Seed', desc:'A tiny package of life! Seeds contain everything needed to become a full plant. In organic farming we use open-pollinated seeds free from genetic modification.' },
+  { emoji:'🌱', name:'Sprout', desc:'Germination magic! The seed absorbs water, the root emerges first (radicle), then the shoot (plumule). Soil temperature between 18–25°C is ideal.' },
+  { emoji:'🌿', name:'Seedling', desc:'The seedling develops its first true leaves and begins photosynthesis. This is a vulnerable stage — protect from pests and frost naturally!' },
+  { emoji:'🌾', name:'Vegetative', desc:'Rapid growth phase! The plant focuses on building stems, leaves, and root systems. This is when organic fertilizers and compost teas shine.' },
+  { emoji:'🌺', name:'Flowering', desc:'Pollinators are critical here. Organic farms with biodiversity attract bees and butterflies that ensure successful pollination and fruiting.' },
+  { emoji:'🍅', name:'Harvest', desc:'The reward! Organic produce is harvested at peak ripeness for maximum nutrients. Healthy soil = healthy food = healthy you!' },
+];
+
+const tickerItems = [
+  '🌿 <strong>Tip:</strong> Water at the base, not the leaves',
+  '🐛 <strong>Did you know?</strong> 1 ladybug eats 5,000 aphids!',
+  '🌱 <strong>Fact:</strong> Healthy soil is 25% water',
+  '🍅 <strong>Tip:</strong> Rotate your crops every season',
+  '🌻 <strong>Fact:</strong> Sunflowers can detoxify heavy metals from soil',
+  '💧 <strong>Tip:</strong> Mulch saves up to 60% of water',
+  '🐝 <strong>Fact:</strong> Bees pollinate 1/3 of all food we eat',
+  '♻️ <strong>Tip:</strong> Coffee grounds repel slugs and snails',
+  '🌿 <strong>Tip:</strong> Water at the base, not the leaves',
+  '🐛 <strong>Did you know?</strong> 1 ladybug eats 5,000 aphids!',
+];
+
+// ────────────────────────────────
+//  STATE
+// ────────────────────────────────
+let xp = 0, coins = 0, level = 1;
+let qIndex = 0, answered = false;
+let factIndex = 0;
+let achievements = [];
+
+// ────────────────────────────────
+//  CURSOR
+// ────────────────────────────────
+const cur = document.getElementById('cursor');
+const dot = document.getElementById('cursor-dot');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX - 11 + 'px';
+  cur.style.top = e.clientY - 11 + 'px';
+  dot.style.left = e.clientX - 3 + 'px';
+  dot.style.top = e.clientY - 3 + 'px';
+});
+
+// Card spotlight effect
+document.addEventListener('mousemove', e => {
+  document.querySelectorAll('.card').forEach(card => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+});
+
+// ────────────────────────────────
+//  PARTICLES
+// ────────────────────────────────
+const emojis = ['🍃','🌿','✨','🌱','💚','🍀','🌾','🌻'];
+const pWrap = document.getElementById('particles');
+for (let i = 0; i < 22; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (8 + Math.random() * 12) + 's';
+  p.style.animationDelay = (Math.random() * 12) + 's';
+  p.style.fontSize = (0.7 + Math.random() * 0.8) + 'rem';
+  pWrap.appendChild(p);
+}
+
+// ────────────────────────────────
+//  TICKER
+// ────────────────────────────────
+const ti = document.getElementById('ticker-inner');
+ti.innerHTML = tickerItems.map(t => `<span>🔸 ${t}</span>`).join('') + tickerItems.map(t => `<span>🔸 ${t}</span>`).join('');
+
+// ────────────────────────────────
+//  XP / LEVEL
+// ────────────────────────────────
+function addXP(amount, x, y) {
+  xp += amount; coins += Math.floor(amount / 10);
+  const maxXP = level * 1000;
+  const pct = Math.min((xp % 1000) / 1000 * 100, 100);
+  document.getElementById('xp-bar').style.width = pct + '%';
+  document.getElementById('xp-num').textContent = xp;
+  document.getElementById('coins-num').textContent = coins;
+  const newLevel = Math.floor(xp / 1000) + 1;
+  if (newLevel > level) {
+    level = newLevel;
+    document.getElementById('level-num').textContent = level;
+    showToast('🎉', 'Level Up!', `You reached Level ${level}! Keep growing!`);
+  }
+  // XP popup
+  if (x !== undefined) {
+    const pop = document.createElement('div');
+    pop.className = 'xp-popup';
+    pop.textContent = `+${amount} XP`;
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    document.body.appendChild(pop);
+    setTimeout(() => pop.remove(), 1500);
+  }
+}
+
+// ────────────────────────────────
+//  TOAST
+// ────────────────────────────────
+function showToast(icon, title, desc) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span class="toast-icon">${icon}</span><div class="toast-body"><div class="toast-title">${title}</div><div class="toast-desc">${desc}</div></div>`;
+  document.getElementById('toast-area').appendChild(t);
+  setTimeout(() => t.remove(), 4200);
+}
+
+// ────────────────────────────────
+//  MODULES
+// ────────────────────────────────
+const grid = document.getElementById('modules-grid');
+modules.forEach((m, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <span class="card-icon">${m.icon}</span>
+    <div class="card-title">${m.title}</div>
+    <div class="card-desc">${m.desc}</div>
+    <div class="card-xp">⚡ +${m.xp} XP</div>
+    <div class="progress-mini"><div class="progress-mini-fill" style="width:${m.progress}%"></div></div>
+    ${!m.unlocked ? `<div class="card-locked"><span class="lock-icon">🔒</span><p>Complete earlier modules to unlock</p></div>` : ''}
+  `;
+  if (m.unlocked) {
+    card.addEventListener('click', e => {
+      addXP(m.xp, e.clientX, e.clientY);
+      showToast(m.icon, m.title + ' Explored!', `+${m.xp} XP earned`);
+      card.style.borderColor = 'rgba(124,255,0,0.6)';
+      setTimeout(() => card.style.borderColor = '', 1500);
+    });
+  }
+  grid.appendChild(card);
+});
+
+// ────────────────────────────────
+//  TECHNIQUES
+// ────────────────────────────────
+const tGrid = document.getElementById('tech-grid');
+techniques.forEach(t => {
+  const c = document.createElement('div');
+  c.className = 'tech-card';
+  c.innerHTML = `<div class="tech-icon">${t.icon}</div><h4>${t.name}</h4><p>${t.desc}</p>`;
+  tGrid.appendChild(c);
+});
+
+// ────────────────────────────────
+//  GROW STAGES
+// ────────────────────────────────
+const gsWrap = document.getElementById('grow-stages');
+stageData.forEach((s, i) => {
+  const st = document.createElement('div');
+  st.className = 'stage';
+  st.innerHTML = `
+    <span class="stage-plant" title="${s.name}">${s.emoji}</span>
+    <div class="stage-name">${s.name}</div>
+    <div class="stage-bar"><div class="stage-fill" style="width:${Math.round((i+1)/stageData.length*100)}%"></div></div>
+  `;
+  st.querySelector('.stage-plant').addEventListener('click', e => {
+    document.getElementById('stage-title').textContent = s.emoji + ' ' + s.name;
+    document.getElementById('stage-desc').textContent = s.desc;
+    const si = document.getElementById('stage-info');
+    si.style.display = 'block'; si.classList.add('visible');
+    addXP(10, e.clientX, e.clientY);
+  });
+  gsWrap.appendChild(st);
+});
+
+// ────────────────────────────────
+//  QUIZ
+// ────────────────────────────────
+function buildQuiz() {
+  // progress dots
+  const prog = document.getElementById('quiz-progress');
+  prog.innerHTML = quizData.map((_, i) => `<div class="q-dot ${i===0?'active':''}" id="qdot-${i}"></div>`).join('') + `<span style="font-size:0.78rem;color:rgba(253,246,227,0.4);margin-left:8px;">Question <span id="q-counter">1</span>/${quizData.length}</span>`;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = quizData[qIndex];
+  document.getElementById('quiz-q').textContent = q.q;
+  document.getElementById('quiz-fb').className = 'quiz-feedback';
+  document.getElementById('quiz-fb').textContent = '';
+  document.getElementById('quiz-next').className = 'quiz-next';
+  answered = false;
+  const opts = document.getElementById('quiz-opts');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = ['A','B','C','D'][i] + '. ' + o;
+    btn.onclick = () => checkAnswer(i, btn);
+    opts.appendChild(btn);
+  });
+  document.querySelectorAll('.q-dot').forEach((d, i) => {
+    d.className = 'q-dot' + (i < qIndex ? ' done' : i === qIndex ? ' active' : '');
+  });
+  const c = document.getElementById('q-counter');
+  if (c) c.textContent = qIndex + 1;
+}
+
+function checkAnswer(i, btn) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[qIndex];
+  const fb = document.getElementById('quiz-fb');
+  const allBtns = document.querySelectorAll('.quiz-opt');
+  allBtns.forEach((b, idx) => { if (idx === q.ans) b.classList.add('correct'); });
+  if (i === q.ans) {
+    btn.classList.add('correct');
+    fb.textContent = '✅ Correct! ' + q.explain;
+    fb.className = 'quiz-feedback correct show';
+    addXP(50, btn.getBoundingClientRect().left, btn.getBoundingClientRect().top);
+    showToast('⚡', 'Correct Answer!', '+50 XP earned!');
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = '❌ Not quite! ' + q.explain;
+    fb.className = 'quiz-feedback wrong show';
+  }
+  document.getElementById('quiz-next').className = 'quiz-next show';
+}
+
+function nextQuestion() {
+  qIndex++;
+  if (qIndex >= quizData.length) {
+    document.getElementById('quiz-card').style.display = 'none';
+    document.getElementById('quiz-progress').style.display = 'none';
+    document.getElementById('quiz-done').style.display = 'block';
+    addXP(200);
+    showToast('🏆', 'Quiz Master!', 'All questions answered! +200 XP');
+  } else {
+    renderQuestion();
+  }
+}
+
+function restartQuiz() {
+  qIndex = 0;
+  document.getElementById('quiz-card').style.display = 'block';
+  document.getElementById('quiz-progress').style.display = 'flex';
+  document.getElementById('quiz-done').style.display = 'none';
+  buildQuiz();
+}
+
+buildQuiz();
+
+// ────────────────────────────────
+//  FACTS CAROUSEL
+// ────────────────────────────────
+const track = document.getElementById('facts-track');
+facts.forEach(f => {
+  track.innerHTML += `<div class="fact-slide"><span class="fact-icon">${f.icon}</span><h3>${f.title}</h3><p>${f.desc}</p></div>`;
+});
+const nav = document.getElementById('fact-nav');
+facts.forEach((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'fact-dot' + (i===0?' active':'');
+  d.onclick = () => goFact(i);
+  nav.appendChild(d);
+});
+function goFact(i) {
+  factIndex = i;
+  track.style.transform = `translateX(-${i * 100}%)`;
+  document.querySelectorAll('.fact-dot').forEach((d,j) => d.className = 'fact-dot'+(j===i?' active':''));
+}
+setInterval(() => goFact((factIndex+1) % facts.length), 4500);
+
+// ────────────────────────────────
+//  TIMELINE
+// ────────────────────────────────
+const tl = document.getElementById('timeline');
+timelineData.forEach(item => {
+  tl.innerHTML += `
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <div class="t-label">${item.label}</div>
+      <div class="t-title">${item.title}</div>
+      <div class="t-desc">${item.desc}</div>
+    </div>`;
+});
+
+// ────────────────────────────────
+//  SCROLL REVEAL
+// ────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .card, .tech-card, .t-item').forEach((el, i) => {
+  if (el.classList.contains('card') || el.classList.contains('tech-card') || el.classList.contains('t-item')) {
+    el.style.animationDelay = (i % 6) * 0.1 + 's';
+  }
+  observer.observe(el);
+});
+
+// ────────────────────────────────
+//  COUNTER ANIMATION
+// ────────────────────────────────
+const counters = document.querySelectorAll('[data-count]');
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = +e.target.dataset.count;
+      let cur = 0; const step = target / 40;
+      const t = setInterval(() => {
+        cur = Math.min(cur + step, target);
+        e.target.textContent = Math.round(cur) + (target >= 40 ? '+' : '');
+        if (cur >= target) clearInterval(t);
+      }, 40);
+      cObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => cObs.observe(c));
+
+// ────────────────────────────────
+//  WELCOME TOAST
+// ────────────────────────────────
+setTimeout(() => showToast('🌱', 'Welcome, Farmer!', 'Explore modules and earn XP to level up!'), 1500);
+</script>
+</body>
+</html>

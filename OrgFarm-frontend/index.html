@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrgFarm | Home</title>
+  <link rel="icon" href="Favicon2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CssSheet.css" />
+  <link rel="stylesheet" href="Home.css" />
+  <link rel="stylesheet" href="darkmode.css" />
+  <link rel="stylesheet" href="Animation.css" />
+</head>
+<body>
+
+ <div class="side-panel left" id="panel-left" aria-hidden="true">
+
+    <!-- Ground -->
+    <div class="ground"></div>
+
+    <!-- Grass blades — static, no altitude needed -->
+    <span style="position:absolute;bottom:8px;left: 6px;font-size:1.2rem;animation:grassSway 2.2s ease-in-out infinite;animation-delay:0s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:24px;font-size:1rem; animation:grassSway 2.5s ease-in-out infinite;animation-delay:0.3s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:48px;font-size:1.3rem;animation:grassSway 2.0s ease-in-out infinite;animation-delay:0.6s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:70px;font-size:1rem; animation:grassSway 2.8s ease-in-out infinite;animation-delay:0.2s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:90px;font-size:1.1rem;animation:grassSway 2.3s ease-in-out infinite;animation-delay:0.5s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:108px;font-size:0.9rem;animation:grassSway 2.6s ease-in-out infinite;animation-delay:0.8s;">🌱</span>
+
+    <!-- Earthworm — rises a little with ground level -->
+    <span class="scroll-effect" data-max-altitude="20"
+          style="position:absolute;bottom:12px;left:32px;font-size:1rem;
+                 animation:wormWiggle 1.8s ease-in-out infinite;
+                 opacity:0;"
+          id="worm-l">🪱</span>
+
+    <!-- Large tree SVG — nth-child(1): grows first from scroll 0% -->
+    <svg class="deco" id="tree-l"
+         style="bottom:8px; left:8px; width:108px;"
+         viewBox="0 0 108 240" xmlns="http://www.w3.org/2000/svg">
+      <!-- Trunk -->
+      <rect x="48" y="135" width="12" height="105" rx="5" fill="#5c3d1e"/>
+      <!-- Bark texture -->
+      <line x1="51" y1="150" x2="51" y2="235" stroke="#7a5230" stroke-width="1.5" opacity="0.4"/>
+      <line x1="57" y1="145" x2="57" y2="235" stroke="#7a5230" stroke-width="1"   opacity="0.3"/>
+      <!-- Branch left -->
+      <path d="M54 165 Q30 148 18 138" stroke="#5c3d1e" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- Branch right -->
+      <path d="M54 150 Q78 135 90 125" stroke="#5c3d1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Branch right-low -->
+      <path d="M54 178 Q72 168 82 162" stroke="#5c3d1e" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- Leaves on branch left -->
+      <ellipse cx="18" cy="134" rx="14" ry="10" fill="#3d9a4d" transform="rotate(-15 18 134)"/>
+      <!-- Leaves on branch right -->
+      <ellipse cx="90" cy="122" rx="13" ry="9"  fill="#4db060" transform="rotate(20 90 122)"/>
+      <!-- Canopy layers — back to front -->
+      <ellipse cx="54" cy="100" rx="48" ry="40" fill="#1a5c2a" opacity="0.95"/>
+      <ellipse cx="30" cy="115" rx="28" ry="22" fill="#2d7a3d" opacity="0.9"/>
+      <ellipse cx="78" cy="110" rx="26" ry="21" fill="#2d7a3d" opacity="0.9"/>
+      <ellipse cx="54" cy="80"  rx="38" ry="32" fill="#3d9a4d" opacity="0.88"/>
+      <ellipse cx="36" cy="90"  rx="22" ry="18" fill="#4db060" opacity="0.85"/>
+      <ellipse cx="72" cy="85"  rx="20" ry="17" fill="#4db060" opacity="0.82"/>
+      <ellipse cx="54" cy="62"  rx="28" ry="24" fill="#52b788" opacity="0.80"/>
+      <ellipse cx="54" cy="48"  rx="18" ry="15" fill="#6abf73" opacity="0.75"/>
+      <!-- Highlight shine -->
+      <ellipse cx="40" cy="58" rx="12" ry="8"   fill="#86efac" opacity="0.30"/>
+      <!-- Apples -->
+      <circle cx="38" cy="95" r="5.5" fill="#e53e3e" opacity="0.92"/>
+      <circle cx="66" cy="88" r="4.5" fill="#e53e3e" opacity="0.88"/>
+      <circle cx="54" cy="108" r="5"  fill="#e53e3e" opacity="0.88"/>
+      <circle cx="28" cy="102" r="4"  fill="#fc8181" opacity="0.80"/>
+      <!-- Apple stems -->
+      <line x1="38" y1="89" x2="39" y2="85" stroke="#2d7a3d" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="66" y1="83" x2="67" y2="79" stroke="#2d7a3d" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Small seedling — nth-child(2): starts growing at 8% scroll -->
+    <svg class="deco" id="seedling-l"
+         style="bottom:8px; left:4px; width:26px;"
+         viewBox="0 0 26 48" xmlns="http://www.w3.org/2000/svg">
+      <rect x="11" y="22" width="4" height="26" fill="#5c3d1e" rx="2"/>
+      <ellipse cx="13" cy="22" rx="11" ry="9" fill="#3d9a4d"/>
+      <ellipse cx="7"  cy="17" rx="7"  ry="5" fill="#52b788" transform="rotate(-15 7 17)"/>
+      <ellipse cx="19" cy="17" rx="7"  ry="5" fill="#3d9a4d" transform="rotate(15 19 17)"/>
+    </svg>
+
+    <!-- Mushroom — nth-child(3): starts growing at 15% scroll -->
+    <svg class="deco" id="mushroom-l"
+         style="bottom:8px; right:4px; width:30px;"
+         viewBox="0 0 30 38" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="20" width="6" height="18" rx="3" fill="#f5f0e8"/>
+      <ellipse cx="15" cy="20" rx="14" ry="10" fill="#c05621"/>
+      <circle  cx="9"  cy="16" r="3"  fill="white" opacity="0.65"/>
+      <circle  cx="19" cy="13" r="2"  fill="white" opacity="0.65"/>
+      <circle  cx="14" cy="19" r="1.5" fill="white" opacity="0.55"/>
+    </svg>
+
+    <!-- Butterfly — rises 110px as tree grows -->
+    <div class="scroll-effect" data-max-altitude="110"
+         id="butterfly-l"
+         style="position:absolute; bottom:175px; left:78px; font-size:1.5rem;
+                opacity:0;
+                animation: beeBob 3s ease-in-out infinite;">
+      🦋
+    </div>
+
+    <!-- Floating leaf particles — rise gently with scroll -->
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:20px; bottom:90px;  --dur:5s;   --delay:0s;">🍃</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:75px; bottom:130px; --dur:6.5s; --delay:1.5s;">🍀</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:48px; bottom:65px;  --dur:4.5s; --delay:2.8s;">🍃</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:88px; bottom:180px; --dur:7s;   --delay:0.8s;">🌿</div>
+
+    <!-- Raindrops / dew — rise 90px with tree -->
+    <span class="scroll-effect" data-max-altitude="90"
+          style="position:absolute; bottom:190px; left:28px; font-size:0.85rem;
+                 opacity:0;
+                 animation:raindrop 2.5s ease-in infinite; animation-delay:0.4s;"
+          id="drop-l1">💧</span>
+    <span class="scroll-effect" data-max-altitude="90"
+          style="position:absolute; bottom:220px; left:65px; font-size:0.85rem;
+                 opacity:0;
+                 animation:raindrop 3s ease-in infinite; animation-delay:1.8s;"
+          id="drop-l2">💧</span>
+
+  </div><!-- /panel-left -->
+
+
+  <!-- ================================================================
+       RIGHT SIDE PANEL
+  ================================================================ -->
+  <div class="side-panel right" id="panel-right" aria-hidden="true">
+
+    <!-- Ground -->
+    <div class="ground"></div>
+
+    <!-- Grass blades — static -->
+    <span style="position:absolute;bottom:8px;left:  5px;font-size:1.1rem;animation:grassSway 2.4s ease-in-out infinite;animation-delay:0.1s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left: 22px;font-size:1.3rem;animation:grassSway 2.0s ease-in-out infinite;animation-delay:0.4s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left: 45px;font-size:0.9rem;animation:grassSway 2.7s ease-in-out infinite;animation-delay:0.7s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left: 68px;font-size:1.2rem;animation:grassSway 2.2s ease-in-out infinite;animation-delay:0s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left: 90px;font-size:1rem; animation:grassSway 2.5s ease-in-out infinite;animation-delay:0.3s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:108px;font-size:1.1rem;animation:grassSway 2.8s ease-in-out infinite;animation-delay:0.6s;">🌱</span>
+
+    <!-- Earthworm — rises slightly -->
+    <span class="scroll-effect" data-max-altitude="20"
+          style="position:absolute;bottom:12px;left:55px;font-size:1rem;
+                 animation:wormWiggle 2s ease-in-out infinite;
+                 opacity:0;"
+          id="worm-r">🪱</span>
+
+    <!-- Tall sunflower SVG — nth-child(1): grows first -->
+    <svg class="deco" id="sunflower-r"
+         style="bottom:8px; right:14px; width:82px;"
+         viewBox="0 0 82 290" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stem -->
+      <rect x="37" y="100" width="8" height="190" rx="4" fill="#3d7a35"/>
+      <!-- Stem highlight -->
+      <rect x="39" y="110" width="2" height="170" rx="1" fill="#52b788" opacity="0.35"/>
+      <!-- Leaf left, low -->
+      <path d="M41 220 Q12 210 8 192" stroke="#4db060" stroke-width="3" fill="none"/>
+      <ellipse cx="14" cy="200" rx="20" ry="10" fill="#4db060" opacity="0.9"
+               transform="rotate(-25 14 200)"/>
+      <!-- Leaf right -->
+      <path d="M41 180 Q68 170 72 154" stroke="#4db060" stroke-width="3" fill="none"/>
+      <ellipse cx="65" cy="162" rx="18" ry="9" fill="#52b788" opacity="0.9"
+               transform="rotate(20 65 162)"/>
+      <!-- Leaf left, mid -->
+      <path d="M41 150 Q15 142 10 128" stroke="#3d9a4d" stroke-width="2.5" fill="none"/>
+      <ellipse cx="16" cy="136" rx="16" ry="8" fill="#3d9a4d" opacity="0.85"
+               transform="rotate(-18 16 136)"/>
+      <!-- Petals -->
+      <g transform="translate(41,78)">
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#f59e0b" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#fbbf24" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#f59e0b" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#fbbf24" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#f59e0b" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#fbbf24" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#f59e0b" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#fbbf24" transform="rotate(315)"/>
+      </g>
+      <!-- Flower disc -->
+      <circle cx="41" cy="78" r="19" fill="#92400e"/>
+      <circle cx="41" cy="78" r="13" fill="#78350f"/>
+      <!-- Seed dots -->
+      <circle cx="37" cy="74" r="2"   fill="#451a03" opacity="0.65"/>
+      <circle cx="45" cy="74" r="2"   fill="#451a03" opacity="0.65"/>
+      <circle cx="41" cy="82" r="2"   fill="#451a03" opacity="0.65"/>
+      <circle cx="35" cy="80" r="1.5" fill="#451a03" opacity="0.55"/>
+      <circle cx="47" cy="80" r="1.5" fill="#451a03" opacity="0.55"/>
+      <circle cx="41" cy="70" r="1.5" fill="#451a03" opacity="0.55"/>
+    </svg>
+
+    <!-- Potted plant — nth-child(2): starts at 8% scroll -->
+    <svg class="deco" id="pot-r"
+         style="bottom:8px; left:6px; width:44px;"
+         viewBox="0 0 44 58" xmlns="http://www.w3.org/2000/svg">
+      <!-- Pot -->
+      <path d="M9 36 L35 36 L31 58 L13 58 Z" fill="#c05621"/>
+      <rect x="7" y="30" width="30" height="9" rx="3" fill="#dd6b20"/>
+      <!-- Soil -->
+      <ellipse cx="22" cy="31" rx="13" ry="4" fill="#5c3d1e"/>
+      <!-- Stems -->
+      <rect x="21" y="10" width="2.5" height="22" fill="#3d7a35" rx="1"/>
+      <rect x="16" y="18" width="2"   height="15" fill="#3d7a35" rx="1" transform="rotate(-18 17 26)"/>
+      <rect x="25" y="16" width="2"   height="17" fill="#3d7a35" rx="1" transform="rotate(18 26 26)"/>
+      <!-- Leaves -->
+      <ellipse cx="22" cy="10" rx="10" ry="8"  fill="#52b788"/>
+      <ellipse cx="13" cy="17" rx="8"  ry="6"  fill="#3d9a4d" transform="rotate(-22 13 17)"/>
+      <ellipse cx="31" cy="15" rx="8"  ry="6"  fill="#4db060" transform="rotate(22 31 15)"/>
+      <!-- Small flower -->
+      <circle cx="22" cy="7"  r="4.5" fill="#f6ad55"/>
+      <circle cx="22" cy="7"  r="2.5" fill="#dd6b20"/>
+    </svg>
+
+    <!-- Bee — rises 130px with sunflower -->
+    <div class="scroll-effect" data-max-altitude="130"
+         id="bee-r"
+         style="position:absolute; bottom:200px; left:12px; font-size:1.4rem;
+                opacity:0;
+                animation:beeBob 2.5s ease-in-out infinite;">
+      🐝
+    </div>
+
+    <!-- Floating leaves — rise with scroll -->
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:12px; bottom:110px; --dur:5.5s; --delay:0.5s;">🍃</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:70px; bottom:155px; --dur:4.2s; --delay:2s;">🌿</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:40px; bottom:75px;  --dur:6s;   --delay:1s;">🍃</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:95px; bottom:195px; --dur:5s;   --delay:3s;">🍀</div>
+
+    <!-- Raindrops — rise 100px -->
+    <span class="scroll-effect" data-max-altitude="100"
+          style="position:absolute; bottom:230px; left:22px; font-size:0.85rem;
+                 opacity:0;
+                 animation:raindrop 2.8s ease-in infinite; animation-delay:0.2s;"
+          id="drop-r1">💧</span>
+    <span class="scroll-effect" data-max-altitude="100"
+          style="position:absolute; bottom:255px; left:58px; font-size:0.85rem;
+                 opacity:0;
+                 animation:raindrop 3.2s ease-in infinite; animation-delay:1.4s;"
+          id="drop-r2">💧</span>
+    <span class="scroll-effect" data-max-altitude="100"
+          style="position:absolute; bottom:210px; left:88px; font-size:0.85rem;
+                 opacity:0;
+                 animation:raindrop 2.4s ease-in infinite; animation-delay:0.9s;"
+          id="drop-r3">💧</span>
+
+  </div><!-- /panel-right -->
+
+  <!-- ── Navigation ── -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">🌿 Org<span>Farm</span></div>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="History.html">History</a></li>
+        <li><a href="Benefits.html">Benefits</a></li>
+        <li><a href="LearnOrganic.html">Learn Organic</a></li>
+        <li><a href="Services.html">Services</a></li>
+       <li><a href="mailto:ch.sc.u4cse25053@ch.students.amrita.edu">Contact</a></li>
+        <li><a href="Login.html" class="nav-login">Sign In</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- ── Hero Section ── -->
+  <section class="hero">
+    <div class="hero-content">
+
+      <div class="hero-eyebrow">🌱 Sustainable Farming</div>
+
+      <h1>Welcome to <em>OrgFarm</em></h1>
+
+      <p class="quote">
+        "Natural farming is not a technique — it is a way of life.
+        It is about living in harmony with nature, not fighting against it."
+      </p>
+      <p class="quote-author">— Nammalvar</p>
+
+      <div class="hero-actions">
+        <a href="LearnOrganic.html" class="btn">🌿 Start Learning</a>
+        <a href="Services.html" class="btn-ghost-hero">Find Suppliers →</a>
+      </div>
+
+    </div>
+
+    <!-- Decorative floating leaves -->
+    <div class="hero-leaves" aria-hidden="true">
+      <span class="leaf leaf-1">🍃</span>
+      <span class="leaf leaf-2">🌿</span>
+      <span class="leaf leaf-3">🍀</span>
+      <span class="leaf leaf-4">🌱</span>
+    </div>
+  </section>
+
+
+  <!-- ── Stats Strip ── -->
+  <div class="stats-strip">
+    <div class="stat-item reveal-on-scroll">
+      <span class="stat-val">12,000+</span>
+      <span class="stat-lbl">Years of Organic Farming History</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item reveal-on-scroll">
+      <span class="stat-val">$80B</span>
+      <span class="stat-lbl">Global Organic Market (2014)</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item reveal-on-scroll">
+      <span class="stat-val">2.8M</span>
+      <span class="stat-lbl">Organic Producers Worldwide</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item reveal-on-scroll">
+      <span class="stat-val">68%</span>
+      <span class="stat-lbl">More Antioxidants in Organic Produce</span>
+    </div>
+  </div>
+
+
+  <!-- ── Quick Navigation Cards ── -->
+  <section class="quick-cards-section">
+    <div class="section-label reveal-on-scroll">🗺️ Explore OrgFarm</div>
+    <h2 class="section-title reveal-on-scroll">Everything you need to grow</h2>
+    <p class="section-sub reveal-on-scroll">
+      From learning the science of organic farming to finding trusted suppliers — all in one place.
+    </p>
+
+    <div class="quick-cards">
+
+      <a href="About.html" class="qcard reveal-on-scroll">
+        <div class="qcard-icon">🌿</div>
+        <h3 class="qcard-title">About OrgFarm</h3>
+        <p class="qcard-desc">Our mission, vision, and why we believe organic farming is the future.</p>
+        <span class="qcard-arrow">→</span>
+      </a>
+
+      <a href="History.html" class="qcard reveal-on-scroll">
+        <div class="qcard-icon">📜</div>
+        <h3 class="qcard-title">History</h3>
+        <p class="qcard-desc">Explore 12,000 years of organic farming — from Paleolithic fields to Tamil traditions.</p>
+        <span class="qcard-arrow">→</span>
+      </a>
+
+      <a href="LearnOrganic.html" class="qcard qcard-featured reveal-on-scroll">
+        <div class="qcard-icon">🎮</div>
+        <h3 class="qcard-title">Learn Organic</h3>
+        <p class="qcard-desc">Gamified lessons from a real textbook. Earn XP, level up, unlock knowledge.</p>
+        <span class="qcard-badge">NEW</span>
+        <span class="qcard-arrow">→</span>
+      </a>
+
+      <a href="Benefits.html" class="qcard reveal-on-scroll">
+        <div class="qcard-icon">✨</div>
+        <h3 class="qcard-title">Benefits</h3>
+        <p class="qcard-desc">Discover how organic farming benefits your health, soil, water, and community.</p>
+        <span class="qcard-arrow">→</span>
+      </a>
+
+      <a href="Services.html" class="qcard reveal-on-scroll">
+        <div class="qcard-icon">🏪</div>
+        <h3 class="qcard-title">Find Suppliers</h3>
+        <p class="qcard-desc">Search for trusted organic fertiliser stores, seed suppliers, and tools near you.</p>
+        <span class="qcard-arrow">→</span>
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- ── Quote Banner ── -->
+  <div class="quote-banner reveal-on-scroll">
+    <div class="quote-banner-leaf">🌿</div>
+    <blockquote class="quote-banner-text">
+      “Chemical farming makes farmers slaves to companies. Organic farming makes them free human beings.”
+    </blockquote>
+    <cite class="quote-banner-cite">— G.Nammalvar</cite>
+  </div>
+
+
+  <!-- ── CTA Section ── -->
+  <section class="cta-section reveal-on-scroll">
+    <div class="cta-inner">
+      <h2 class="cta-title">Ready to start your organic journey?</h2>
+      <p class="cta-sub">
+        Learn from a real textbook, earn XP, and explore the science of sustainable farming.
+      </p>
+      <div class="cta-actions">
+        <a href="Login.html" class="btn">Get Started →</a>
+        <a href="LearnOrganic.html" class="btn-ghost">Try FarmQuest for Free</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Butterfly Cursor -->
+<div id="butterfly-cursor">
+  <div class="b-wing left"></div>
+  <div class="b-body"></div>
+  <div class="b-wing right"></div>
+</div>
+
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-logo">🌿 Org<span>Farm</span></div>
+    <p>© 2026 OrgFarm · Cultivating a greener tomorrow</p>
+  </footer>
+
+  <script src="db.js"></script>
+  <script src="Script.js"></script>
+  <script src="darkmode.js"></script>
+  <script>
+    (function () {
+
+    /* ── 1. Vine progress bar ── */
+    function updateVine() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct       = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      const bar       = document.getElementById('vine-bar');
+      if (bar) bar.style.height = Math.min(pct, 100) + '%';
+    }
+
+    /* ── 2. Grow-in elements — IDs and when to trigger ── */
+    const GROW_ITEMS = [
+      /* [ elementId, scrollThreshold 0–1, delayMs ] */
+      ['tree-l',       0.0,  400],
+      ['sunflower-r',  0.0,  500],
+      ['seedling-l',   0.05, 700],
+      ['mushroom-l',   0.05, 900],
+      ['pot-r',        0.05, 650],
+    ];
+
+    /* ── 3. Fade-in elements ── */
+    const FADE_ITEMS = [
+      ['worm-l',      0.0,  600],
+      ['worm-r',      0.0,  700],
+      ['sun-l',       0.0,  300],
+      ['sprout-r',    0.0,  400],
+      ['butterfly-l', 0.15, 1400],
+      ['bee-r',       0.15, 1500],
+      ['drop-l1',     0.10, 1600],
+      ['drop-l2',     0.10, 1800],
+      ['drop-r1',     0.10, 1600],
+      ['drop-r2',     0.10, 1900],
+      ['drop-r3',     0.10, 2100],
+    ];
+
+    /* Track which items have already been triggered */
+    const triggered = new Set();
+
+    function checkTriggers() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress  = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+
+      GROW_ITEMS.forEach(([id, threshold, delay]) => {
+        if (!triggered.has(id) && progress >= threshold) {
+          triggered.add(id);
+          setTimeout(() => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('grow');
+          }, delay);
+        }
+      });
+
+      FADE_ITEMS.forEach(([id, threshold, delay]) => {
+        if (!triggered.has(id) && progress >= threshold) {
+          triggered.add(id);
+          setTimeout(() => {
+            const el = document.getElementById(id);
+            if (el) el.style.opacity = '1';
+          }, delay);
+        }
+      });
+    }
+
+    /* ── Wire up scroll and load ── */
+    window.addEventListener('scroll',  () => { updateVine(); checkTriggers(); }, { passive: true });
+    window.addEventListener('load',    () => { updateVine(); checkTriggers(); });
+    document.addEventListener('DOMContentLoaded', checkTriggers);
+
+  }());
+  </script>
+  <script src="Scrollgrow.js"></script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore the rich history of organic farming from the Paleolithic era to Tamil traditions." />
+  <title>OrgFarm | History of Organic Farming</title>
+  <link rel="icon" href="Favicon2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="CssSheet.css" />
+  <link rel="stylesheet" href="darkmode.css" />
+  <link rel="stylesheet" href="Animation.css" />
+</head>
+<body>
+<div class="side-panel left" id="panel-left" aria-hidden="true">
+
+    <!-- Ground -->
+    <div class="ground"></div>
+
+    <!-- Grass blades — static, no altitude needed -->
+    <span style="position:absolute;bottom:8px;left: 6px;font-size:1.2rem;animation:grassSway 2.2s ease-in-out infinite;animation-delay:0s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:24px;font-size:1rem; animation:grassSway 2.5s ease-in-out infinite;animation-delay:0.3s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:48px;font-size:1.3rem;animation:grassSway 2.0s ease-in-out infinite;animation-delay:0.6s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:70px;font-size:1rem; animation:grassSway 2.8s ease-in-out infinite;animation-delay:0.2s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:90px;font-size:1.1rem;animation:grassSway 2.3s ease-in-out infinite;animation-delay:0.5s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:108px;font-size:0.9rem;animation:grassSway 2.6s ease-in-out infinite;animation-delay:0.8s;">🌱</span>
+
+    <!-- Earthworm — rises a little with ground level -->
+    <span class="scroll-effect" data-max-altitude="20"
+          style="position:absolute;bottom:12px;left:32px;font-size:1rem;
+                 animation:wormWiggle 1.8s ease-in-out infinite;
+                 opacity:0;"
+          id="worm-l">🪱</span>
+
+    <!-- Large tree SVG — nth-child(1): grows first from scroll 0% -->
+    <svg class="deco" id="tree-l"
+         style="bottom:8px; left:8px; width:108px;"
+         viewBox="0 0 108 240" xmlns="http://www.w3.org/2000/svg">
+      <!-- Trunk -->
+      <rect x="48" y="135" width="12" height="105" rx="5" fill="#5c3d1e"/>
+      <!-- Bark texture -->
+      <line x1="51" y1="150" x2="51" y2="235" stroke="#7a5230" stroke-width="1.5" opacity="0.4"/>
+      <line x1="57" y1="145" x2="57" y2="235" stroke="#7a5230" stroke-width="1"   opacity="0.3"/>
+      <!-- Branch left -->
+      <path d="M54 165 Q30 148 18 138" stroke="#5c3d1e" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- Branch right -->
+      <path d="M54 150 Q78 135 90 125" stroke="#5c3d1e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Branch right-low -->
+      <path d="M54 178 Q72 168 82 162" stroke="#5c3d1e" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <!-- Leaves on branch left -->
+      <ellipse cx="18" cy="134" rx="14" ry="10" fill="#3d9a4d" transform="rotate(-15 18 134)"/>
+      <!-- Leaves on branch right -->
+      <ellipse cx="90" cy="122" rx="13" ry="9"  fill="#4db060" transform="rotate(20 90 122)"/>
+      <!-- Canopy layers — back to front -->
+      <ellipse cx="54" cy="100" rx="48" ry="40" fill="#1a5c2a" opacity="0.95"/>
+      <ellipse cx="30" cy="115" rx="28" ry="22" fill="#2d7a3d" opacity="0.9"/>
+      <ellipse cx="78" cy="110" rx="26" ry="21" fill="#2d7a3d" opacity="0.9"/>
+      <ellipse cx="54" cy="80"  rx="38" ry="32" fill="#3d9a4d" opacity="0.88"/>
+      <ellipse cx="36" cy="90"  rx="22" ry="18" fill="#4db060" opacity="0.85"/>
+      <ellipse cx="72" cy="85"  rx="20" ry="17" fill="#4db060" opacity="0.82"/>
+      <ellipse cx="54" cy="62"  rx="28" ry="24" fill="#52b788" opacity="0.80"/>
+      <ellipse cx="54" cy="48"  rx="18" ry="15" fill="#6abf73" opacity="0.75"/>
+      <!-- Highlight shine -->
+      <ellipse cx="40" cy="58" rx="12" ry="8"   fill="#86efac" opacity="0.30"/>
+      <!-- Apples -->
+      <circle cx="38" cy="95" r="5.5" fill="#e53e3e" opacity="0.92"/>
+      <circle cx="66" cy="88" r="4.5" fill="#e53e3e" opacity="0.88"/>
+      <circle cx="54" cy="108" r="5"  fill="#e53e3e" opacity="0.88"/>
+      <circle cx="28" cy="102" r="4"  fill="#fc8181" opacity="0.80"/>
+      <!-- Apple stems -->
+      <line x1="38" y1="89" x2="39" y2="85" stroke="#2d7a3d" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="66" y1="83" x2="67" y2="79" stroke="#2d7a3d" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Small seedling — nth-child(2): starts growing at 8% scroll -->
+    <svg class="deco" id="seedling-l"
+         style="bottom:8px; left:4px; width:26px;"
+         viewBox="0 0 26 48" xmlns="http://www.w3.org/2000/svg">
+      <rect x="11" y="22" width="4" height="26" fill="#5c3d1e" rx="2"/>
+      <ellipse cx="13" cy="22" rx="11" ry="9" fill="#3d9a4d"/>
+      <ellipse cx="7"  cy="17" rx="7"  ry="5" fill="#52b788" transform="rotate(-15 7 17)"/>
+      <ellipse cx="19" cy="17" rx="7"  ry="5" fill="#3d9a4d" transform="rotate(15 19 17)"/>
+    </svg>
+
+    <!-- Mushroom — nth-child(3): starts growing at 15% scroll -->
+    <svg class="deco" id="mushroom-l"
+         style="bottom:8px; right:4px; width:30px;"
+         viewBox="0 0 30 38" xmlns="http://www.w3.org/2000/svg">
+      <rect x="12" y="20" width="6" height="18" rx="3" fill="#f5f0e8"/>
+      <ellipse cx="15" cy="20" rx="14" ry="10" fill="#c05621"/>
+      <circle  cx="9"  cy="16" r="3"  fill="white" opacity="0.65"/>
+      <circle  cx="19" cy="13" r="2"  fill="white" opacity="0.65"/>
+      <circle  cx="14" cy="19" r="1.5" fill="white" opacity="0.55"/>
+    </svg>
+
+    <!-- Butterfly — rises 110px as tree grows -->
+    <div class="scroll-effect" data-max-altitude="110"
+         id="butterfly-l"
+         style="position:absolute; bottom:175px; left:78px; font-size:1.5rem;
+                opacity:0;
+                animation: beeBob 3s ease-in-out infinite;">
+      🦋
+    </div>
+
+    <!-- Floating leaf particles — rise gently with scroll -->
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:20px; bottom:90px;  --dur:5s;   --delay:0s;">🍃</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:75px; bottom:130px; --dur:6.5s; --delay:1.5s;">🍀</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:48px; bottom:65px;  --dur:4.5s; --delay:2.8s;">🍃</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:88px; bottom:180px; --dur:7s;   --delay:0.8s;">🌿</div>
+
+    <!-- Raindrops / dew — rise 90px with tree -->
+    <span class="scroll-effect" data-max-altitude="90"
+          style="position:absolute; bottom:190px; left:28px; font-size:0.85rem;
+                 opacity:0;
+                 animation:raindrop 2.5s ease-in infinite; animation-delay:0.4s;"
+          id="drop-l1">💧</span>
+    <span class="scroll-effect" data-max-altitude="90"
+          style="position:absolute; bottom:220px; left:65px; font-size:0.85rem;
+                 opacity:0;
+                 animation:raindrop 3s ease-in infinite; animation-delay:1.8s;"
+          id="drop-l2">💧</span>
+
+  </div><!-- /panel-left -->
+
+
+  <!-- ================================================================
+       RIGHT SIDE PANEL
+  ================================================================ -->
+  <div class="side-panel right" id="panel-right" aria-hidden="true">
+
+    <!-- Ground -->
+    <div class="ground"></div>
+
+    <!-- Grass blades — static -->
+    <span style="position:absolute;bottom:8px;left:  5px;font-size:1.1rem;animation:grassSway 2.4s ease-in-out infinite;animation-delay:0.1s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left: 22px;font-size:1.3rem;animation:grassSway 2.0s ease-in-out infinite;animation-delay:0.4s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left: 45px;font-size:0.9rem;animation:grassSway 2.7s ease-in-out infinite;animation-delay:0.7s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left: 68px;font-size:1.2rem;animation:grassSway 2.2s ease-in-out infinite;animation-delay:0s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left: 90px;font-size:1rem; animation:grassSway 2.5s ease-in-out infinite;animation-delay:0.3s;">🌱</span>
+    <span style="position:absolute;bottom:8px;left:108px;font-size:1.1rem;animation:grassSway 2.8s ease-in-out infinite;animation-delay:0.6s;">🌱</span>
+
+    <!-- Earthworm — rises slightly -->
+    <span class="scroll-effect" data-max-altitude="20"
+          style="position:absolute;bottom:12px;left:55px;font-size:1rem;
+                 animation:wormWiggle 2s ease-in-out infinite;
+                 opacity:0;"
+          id="worm-r">🪱</span>
+
+    <!-- Tall sunflower SVG — nth-child(1): grows first -->
+    <svg class="deco" id="sunflower-r"
+         style="bottom:8px; right:14px; width:82px;"
+         viewBox="0 0 82 290" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stem -->
+      <rect x="37" y="100" width="8" height="190" rx="4" fill="#3d7a35"/>
+      <!-- Stem highlight -->
+      <rect x="39" y="110" width="2" height="170" rx="1" fill="#52b788" opacity="0.35"/>
+      <!-- Leaf left, low -->
+      <path d="M41 220 Q12 210 8 192" stroke="#4db060" stroke-width="3" fill="none"/>
+      <ellipse cx="14" cy="200" rx="20" ry="10" fill="#4db060" opacity="0.9"
+               transform="rotate(-25 14 200)"/>
+      <!-- Leaf right -->
+      <path d="M41 180 Q68 170 72 154" stroke="#4db060" stroke-width="3" fill="none"/>
+      <ellipse cx="65" cy="162" rx="18" ry="9" fill="#52b788" opacity="0.9"
+               transform="rotate(20 65 162)"/>
+      <!-- Leaf left, mid -->
+      <path d="M41 150 Q15 142 10 128" stroke="#3d9a4d" stroke-width="2.5" fill="none"/>
+      <ellipse cx="16" cy="136" rx="16" ry="8" fill="#3d9a4d" opacity="0.85"
+               transform="rotate(-18 16 136)"/>
+      <!-- Petals -->
+      <g transform="translate(41,78)">
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#f59e0b" transform="rotate(0)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#fbbf24" transform="rotate(45)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#f59e0b" transform="rotate(90)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#fbbf24" transform="rotate(135)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#f59e0b" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#fbbf24" transform="rotate(225)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#f59e0b" transform="rotate(270)"/>
+        <ellipse cx="0" cy="-26" rx="8" ry="15" fill="#fbbf24" transform="rotate(315)"/>
+      </g>
+      <!-- Flower disc -->
+      <circle cx="41" cy="78" r="19" fill="#92400e"/>
+      <circle cx="41" cy="78" r="13" fill="#78350f"/>
+      <!-- Seed dots -->
+      <circle cx="37" cy="74" r="2"   fill="#451a03" opacity="0.65"/>
+      <circle cx="45" cy="74" r="2"   fill="#451a03" opacity="0.65"/>
+      <circle cx="41" cy="82" r="2"   fill="#451a03" opacity="0.65"/>
+      <circle cx="35" cy="80" r="1.5" fill="#451a03" opacity="0.55"/>
+      <circle cx="47" cy="80" r="1.5" fill="#451a03" opacity="0.55"/>
+      <circle cx="41" cy="70" r="1.5" fill="#451a03" opacity="0.55"/>
+    </svg>
+
+    <!-- Potted plant — nth-child(2): starts at 8% scroll -->
+    <svg class="deco" id="pot-r"
+         style="bottom:8px; left:6px; width:44px;"
+         viewBox="0 0 44 58" xmlns="http://www.w3.org/2000/svg">
+      <!-- Pot -->
+      <path d="M9 36 L35 36 L31 58 L13 58 Z" fill="#c05621"/>
+      <rect x="7" y="30" width="30" height="9" rx="3" fill="#dd6b20"/>
+      <!-- Soil -->
+      <ellipse cx="22" cy="31" rx="13" ry="4" fill="#5c3d1e"/>
+      <!-- Stems -->
+      <rect x="21" y="10" width="2.5" height="22" fill="#3d7a35" rx="1"/>
+      <rect x="16" y="18" width="2"   height="15" fill="#3d7a35" rx="1" transform="rotate(-18 17 26)"/>
+      <rect x="25" y="16" width="2"   height="17" fill="#3d7a35" rx="1" transform="rotate(18 26 26)"/>
+      <!-- Leaves -->
+      <ellipse cx="22" cy="10" rx="10" ry="8"  fill="#52b788"/>
+      <ellipse cx="13" cy="17" rx="8"  ry="6"  fill="#3d9a4d" transform="rotate(-22 13 17)"/>
+      <ellipse cx="31" cy="15" rx="8"  ry="6"  fill="#4db060" transform="rotate(22 31 15)"/>
+      <!-- Small flower -->
+      <circle cx="22" cy="7"  r="4.5" fill="#f6ad55"/>
+      <circle cx="22" cy="7"  r="2.5" fill="#dd6b20"/>
+    </svg>
+
+    <!-- Bee — rises 130px with sunflower -->
+    <div class="scroll-effect" data-max-altitude="130"
+         id="bee-r"
+         style="position:absolute; bottom:200px; left:12px; font-size:1.4rem;
+                opacity:0;
+                animation:beeBob 2.5s ease-in-out infinite;">
+      🐝
+    </div>
+
+    <!-- Floating leaves — rise with scroll -->
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:12px; bottom:110px; --dur:5.5s; --delay:0.5s;">🍃</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:70px; bottom:155px; --dur:4.2s; --delay:2s;">🌿</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:40px; bottom:75px;  --dur:6s;   --delay:1s;">🍃</div>
+    <div class="leaf-float scroll-effect" data-max-altitude="60"
+         style="left:95px; bottom:195px; --dur:5s;   --delay:3s;">🍀</div>
+
+    <!-- Raindrops — rise 100px -->
+    <span class="scroll-effect" data-max-altitude="100"
+          style="position:absolute; bottom:230px; left:22px; font-size:0.85rem;
+                 opacity:0;
+                 animation:raindrop 2.8s ease-in infinite; animation-delay:0.2s;"
+          id="drop-r1">💧</span>
+    <span class="scroll-effect" data-max-altitude="100"
+          style="position:absolute; bottom:255px; left:58px; font-size:0.85rem;
+                 opacity:0;
+                 animation:raindrop 3.2s ease-in infinite; animation-delay:1.4s;"
+          id="drop-r2">💧</span>
+    <span class="scroll-effect" data-max-altitude="100"
+          style="position:absolute; bottom:210px; left:88px; font-size:0.85rem;
+                 opacity:0;
+                 animation:raindrop 2.4s ease-in infinite; animation-delay:0.9s;"
+          id="drop-r3">💧</span>
+
+  </div><!-- /panel-right -->
+
+  <!-- ── Navigation ── -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">🌿 Org<span>Farm</span></div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="History.html" class="active">History</a></li>
+        <li><a href="Benefits.html">Benefits</a></li>
+        <li><a href="LearnOrganic.html">Learn Organic</a></li>
+        <li><a href="Services.html">Services</a></li>
+        <li><a href="mailto:ch.sc.u4cse25053@ch.students.amrita.edu">Contact</a></li>
+        <li><a href="Login.html" class="nav-login">Sign In</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ── Page Hero ── -->
+  <section class="page-hero">
+    <span class="eyebrow">📜 12,000 YEARS OF FARMING</span>
+    <h1>History of <em>Organic Farming</em></h1>
+    <p>From Paleolithic fire management to Tamil Nadu's modern seed-savers — trace the roots of sustainable agriculture.</p>
+  </section>
+
+
+  <!-- ── History Content ── -->
+  <main class="history-container">
+
+    <!-- Section 1: Global History -->
+    <div class="heading-box">
+      <h1>🌿 Global History of Organic Farming 🌿</h1>
+    </div>
+
+    <section class="history-card">
+      <h2>The Paleolithic Era: Foraging and the "Pre-Farm"</h2>
+      <p>
+        In the Paleolithic period (the Old Stone Age), humans weren't "farming" in the modern sense,
+        but they were already managing the land. This was the era of the Hunter-Gatherer.
+        Archaeological evidence suggests they practiced a form of "proto-farming" — using fire to clear
+        brush, which encouraged specific berry bushes and attracted grazing animals.
+      </p>
+      <p style="margin-top:12px">
+        Because they relied entirely on what the earth provided naturally, their "inputs" were 100% organic.
+        They understood the seasons and animal migrations, living in a perfect caloric balance with their
+        environment. Everything consumed was returned to the earth, maintaining a nutrient cycle that had
+        existed for millions of years.
+      </p>
+    </section>
+
+    <section class="history-card">
+      <h2>The Neolithic Revolution: The First Organic Transition</h2>
+      <p>
+        Around 10,000 BCE, the Neolithic Revolution began. Humans started domesticating plants like emmer
+        wheat and barley, and animals like sheep and goats. This was the first time humans intentionally
+        manipulated the soil.
+      </p>
+      <p style="margin-top:12px">
+        Early farmers used <strong>shifting cultivation (slash-and-burn)</strong>. They would clear a patch of
+        forest, farm it until the soil was exhausted, then move on — allowing the forest to reclaim the land
+        and restore nutrients over decades. In river valleys (like the Nile and Indus), annual flooding
+        deposited mineral-rich silt, naturally fertilising the fields without human intervention.
+      </p>
+    </section>
+
+    <section class="history-card">
+      <h2>The Middle Ages: The Mastery of Rotation</h2>
+      <p>
+        The Middle Ages saw the perfection of the <strong>Three-Field System</strong>, driven by the need
+        to feed a growing European population with limited land. Arable land was divided into three parts:
+      </p>
+      <ul style="margin-top:14px">
+        <li><strong>Autumn Planting</strong> — Wheat or rye</li>
+        <li><strong>Spring Planting</strong> — Peas, beans, or lentils (nitrogen-fixers)</li>
+        <li><strong>Fallow Field</strong> — Rested, grazed by livestock</li>
+      </ul>
+      <p style="margin-top:12px">
+        Livestock manure was the primary fertiliser. Peas and beans naturally pulled nitrogen from the
+        air into the soil — though medieval farmers didn't know the chemistry, they knew the "magic"
+        of legumes made the next year's wheat grow taller.
+      </p>
+    </section>
+
+    <section class="history-card">
+      <h2>The Manorial System and Waste Management</h2>
+      <p>
+        During the Middle Ages, the "Manor" was a self-sustaining organic ecosystem. Everything was
+        recycled. Marl (a lime-rich mud) was dug and spread on acidic fields to balance pH levels.
+        Peasants collected "green manure" (plowing weeds and clover back into the earth) and used wood
+        ash from hearths to provide potassium to the soil.
+      </p>
+      <p style="margin-top:12px">
+        The primary challenge was the <strong>"Nitrogen Ceiling"</strong> — farmers could only grow as
+        much food as they had manure to fertilise it. This created a perfect ecological balance:
+        no more crops than animals, no more animals than land could support.
+      </p>
+    </section>
+
+    <section class="history-card">
+      <h2>The Bridge to the Scientific Era</h2>
+      <p>
+        As we moved into the British Agricultural Revolution of the 1700s, figures like Jethro Tull
+        (inventor of the seed drill) and Lord "Turnip" Townsend refined medieval organic practices.
+        Townsend popularised the <strong>Norfolk Four-Course System</strong>, which eliminated the
+        fallow year entirely by using turnips and clover to feed cattle and fix soil nutrients simultaneously.
+      </p>
+      <p style="margin-top:12px">
+        This set the stage for the 20th-century Organic Movement. The early pioneers like Sir Albert Howard
+        weren't inventing something new — they were trying to save these ancient, proven truths from being
+        erased by the new "miracle" of chemical sprays.
+      </p>
+    </section>
+
+
+    <!-- Section 2: Tamil Community -->
+    <div class="heading-box">
+      <h2>🌿 Tamil Community &amp; Organic Farming 🌿</h2>
+    </div>
+
+    <section class="history-card">
+      <h2>Ancient Roots: The Sangam Era (300 BCE – 300 CE)</h2>
+      <p>
+        Long before the term "organic" was coined, the ancient Tamils documented a sophisticated
+        understanding of ecology in <strong>Sangam Literature</strong> — the Purananuru and Pathupattu.
+        They classified land into five distinct ecological zones called <em>Thinai</em> (Kurinji, Mullai,
+        Marutham, Neithal, and Palai), ensuring crops were only grown where they naturally thrived.
+      </p>
+      <p style="margin-top:12px">
+        Ancient Tamil farmers practiced <strong>Sheep Penning</strong> — keeping sheep in a field overnight
+        so their manure and urine naturally fertilised the soil. They were pioneers in crop rotation,
+        frequently growing legumes after rice to replenish nitrogen — a practice modern science validated
+        centuries later.
+      </p>
+    </section>
+
+    <section class="history-card">
+      <h3>The Wisdom of the Tirukkural</h3>
+      <p>
+        In the 1st century BCE, the Tamil poet-philosopher Tiruvalluvar dedicated an entire chapter of
+        the <em>Tirukkural</em> to agriculture (<em>Uzhavu</em>). He wrote:
+      </p>
+      <blockquote>
+        "Thodupuzhuthi kashsa unakkin pidithaeru vendathu saalapadum"<br>
+        <em>(If the soil is ploughed and allowed to dry so that a measure of dust reduces to a quarter,
+        no manure is needed.)</em>
+      </blockquote>
+      <p>
+        This couplet describes the scientific principle of soil aeration and solarisation. Valluvar's
+        teachings emphasised that the farmer is the "linchpin of the world," and his focus on natural
+        soil fertility forms the ethical backbone of the Tamil organic movement today.
+      </p>
+    </section>
+
+    <section class="history-card">
+      <h3>The Modern Messiah: Dr. G. Nammalvar (1938–2013)</h3>
+      <p>
+        No discussion of Tamil organic farming is complete without <strong>Dr. G. Nammalvar</strong>.
+        An agricultural scientist by training, he resigned from his government job in the 1960s after
+        witnessing the devastating effects of the Green Revolution's chemicals on soil and farmers' lives.
+      </p>
+      <ul>
+        <li>
+          <strong>Vanagam:</strong> He founded the <em>Nammalvar Ecological Foundation (Vanagam)</em>,
+          a training centre teaching thousands of youths and farmers how to farm without a single drop
+          of chemical pesticide.
+        </li>
+        <li>
+          <strong>Indigenous Seeds:</strong> He led a movement to revive native Tamil rice varieties
+          like <em>Mapillai Samba</em> and <em>Karuppu Kavuni</em> — naturally pest-resistant
+          and highly nutritious.
+        </li>
+        <li>
+          <strong>Simple Communication:</strong> Nammalvar taught farmers to make <strong>Panchagavya</strong>
+          (a fermented organic growth promoter from five cow products) and <strong>Beejamrutham</strong>
+          (seed treatment) using Tamil proverbs.
+        </li>
+      </ul>
+    </section>
+
+    <section class="history-card">
+      <h3>Traditional Innovations: Panchagavya and Herbal Pest Control</h3>
+      <p>
+        The Tamil community has contributed specific "recipes" to the global organic toolkit.
+        <strong>Panchagavya</strong> — popularised by Dr. K. Natarajan — mixes cow dung, urine, milk,
+        curd, and ghee with fermented coconut water and bananas, creating a powerful bio-stimulant
+        that boosts plant immunity.
+      </p>
+      <p style="margin-top:12px">
+        The use of herbal repellents (<strong>Poochi Viratti</strong>) — made from the "five leaves"
+        (neem, adathoda, vitex, calotropis, and jatropha) — is a traditional Tamil practice allowing
+        farmers to control pests without killing beneficial insects or poisoning the food chain.
+      </p>
+    </section>
+
+    <section class="history-card">
+      <h3>Modern Guardians and Seed Savers</h3>
+      <p>Today, the legacy continues through Tamil-led initiatives:</p>
+      <ul>
+        <li>
+          <strong>Nel Jayaraman:</strong> A disciple of Nammalvar, he organised the annual
+          <em>Nel Thiruvizha</em> (Seed Festival), reviving over 170 traditional paddy varieties.
+        </li>
+        <li>
+          <strong>Pappammal:</strong> The 105-year-old organic farmer from Coimbatore, awarded the
+          Padma Shri for her lifelong commitment to organic millet and pulse cultivation.
+        </li>
+        <li>
+          <strong>Community Seed Banks:</strong> Numerous Tamil villages host seed banks where farmers
+          exchange native seeds to preserve genetic diversity.
+        </li>
+      </ul>
+    </section>
+
+  </main><!-- /history-container -->
+
+  <!-- Butterfly Cursor -->
+<div id="butterfly-cursor">
+  <div class="b-wing left"></div>
+  <div class="b-body"></div>
+  <div class="b-wing right"></div>
+</div>
+
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-logo">🌿 Org<span>Farm</span></div>
+    <p>© 2026 OrgFarm · Growing a greener tomorrow</p>
+  </footer>
+
+  <script src="db.js"></script>
+  <script src="Script.js"></script>
+  <script src="darkmode.js"></script>
+  <script src="Scrollgrow.js"></script>
+  <script>
+     (function () {
+
+    /* ── 1. Vine progress bar ── */
+    function updateVine() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct       = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      const bar       = document.getElementById('vine-bar');
+      if (bar) bar.style.height = Math.min(pct, 100) + '%';
+    }
+
+    /* ── 2. Grow-in elements — IDs and when to trigger ── */
+    const GROW_ITEMS = [
+      /* [ elementId, scrollThreshold 0–1, delayMs ] */
+      ['tree-l',       0.0,  400],
+      ['sunflower-r',  0.0,  500],
+      ['seedling-l',   0.05, 700],
+      ['mushroom-l',   0.05, 900],
+      ['pot-r',        0.05, 650],
+    ];
+
+    /* ── 3. Fade-in elements ── */
+    const FADE_ITEMS = [
+      ['worm-l',      0.0,  600],
+      ['worm-r',      0.0,  700],
+      ['sun-l',       0.0,  300],
+      ['sprout-r',    0.0,  400],
+      ['butterfly-l', 0.15, 1400],
+      ['bee-r',       0.15, 1500],
+      ['drop-l1',     0.10, 1600],
+      ['drop-l2',     0.10, 1800],
+      ['drop-r1',     0.10, 1600],
+      ['drop-r2',     0.10, 1900],
+      ['drop-r3',     0.10, 2100],
+    ];
+
+    /* Track which items have already been triggered */
+    const triggered = new Set();
+
+    function checkTriggers() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress  = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+
+      GROW_ITEMS.forEach(([id, threshold, delay]) => {
+        if (!triggered.has(id) && progress >= threshold) {
+          triggered.add(id);
+          setTimeout(() => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('grow');
+          }, delay);
+        }
+      });
+
+      FADE_ITEMS.forEach(([id, threshold, delay]) => {
+        if (!triggered.has(id) && progress >= threshold) {
+          triggered.add(id);
+          setTimeout(() => {
+            const el = document.getElementById(id);
+            if (el) el.style.opacity = '1';
+          }, delay);
+        }
+      });
+    }
+
+    /* ── Wire up scroll and load ── */
+    window.addEventListener('scroll',  () => { updateVine(); checkTriggers(); }, { passive: true });
+    window.addEventListener('load',    () => { updateVine(); checkTriggers(); });
+    document.addEventListener('DOMContentLoaded', checkTriggers);
+
+  }());
+  </script>
+</body>
+</html>

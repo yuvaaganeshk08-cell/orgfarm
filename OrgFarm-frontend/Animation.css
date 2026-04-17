@@ -1,0 +1,229 @@
+body { overflow-x: hidden; }
+
+/* ── Widen the about section to leave room for the side panels ── */
+.about-section { padding-left: 150px; padding-right: 150px; }
+@media (max-width: 960px) { .about-section { padding-left: 20px; padding-right: 20px; } }
+
+/* ── Side panel containers (fixed, full height, 130px wide) ── */
+.side-panel {
+  position: fixed;
+  top: 0; bottom: 0;
+  width: 130px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.side-panel.left  { left:  0; }
+.side-panel.right { right: 0; }
+
+@media (max-width: 960px) {
+  .side-panel {
+    width: 88px;
+    top: 68px;
+    bottom: 0;
+    overflow: visible; /* prevent tree canopy from clipping on narrow viewports */
+  }
+
+  .side-panel.left {
+    left: max(0px, env(safe-area-inset-left));
+  }
+
+  .side-panel.right {
+    display: none;
+  }
+
+  #tree-l {
+    width: 72px !important;
+    left: 4px !important;
+    bottom: 8px !important;
+  }
+
+  #seedling-l,
+  #mushroom-l {
+    transform-origin: bottom left;
+  }
+}
+
+@media (max-width: 480px) {
+  .side-panel {
+    width: 74px;
+    top: 60px;
+  }
+
+  #tree-l {
+    width: 62px !important;
+    left: 2px !important;
+  }
+}
+
+
+/* ============================================================
+   SCROLL-DRIVEN GROW SYSTEM
+   JS sets --scroll-p (0→1) on :root as the user scrolls.
+   .deco elements scale from 0 to 1 using that value.
+   Effects ride altitude via --altitude (set per element by JS).
+   ============================================================ */
+
+:root {
+  --scroll-p: 0;
+}
+
+.deco {
+  position: absolute;
+  transform-origin: bottom center;
+  /* scaleY and opacity are set directly by JS each scroll frame */
+  will-change: transform, opacity;
+}
+
+/* Stagger thresholds — JS reads these to decide when each child starts */
+.deco:nth-child(1) { --grow-start: 0.00; }
+.deco:nth-child(2) { --grow-start: 0.08; }
+.deco:nth-child(3) { --grow-start: 0.15; }
+.deco:nth-child(4) { --grow-start: 0.24; }
+.deco:nth-child(5) { --grow-start: 0.34; }
+.deco:nth-child(6) { --grow-start: 0.46; }
+.deco:nth-child(7) { --grow-start: 0.58; }
+
+
+/* ============================================================
+   LOOPING IDLE ANIMATIONS
+   --altitude is a px value (e.g. -60px) updated by JS on scroll.
+   This makes effects visually rise as the tree grows.
+   ============================================================ */
+
+@keyframes sway {
+  0%, 100% { transform: translateY(var(--altitude, 0px)) rotate(-3deg); }
+  50%       { transform: translateY(var(--altitude, 0px)) rotate( 3deg); }
+}
+
+@keyframes floatLeaf {
+  0%   { transform: translateY(var(--altitude, 0px)) rotate(0deg);   opacity: 0.85; }
+  100% { transform: translateY(calc(var(--altitude, 0px) - 70px)) rotate(30deg); opacity: 0; }
+}
+
+@keyframes butterflyFlap {
+  0%, 100% { transform: scaleX(1);   }
+  50%       { transform: scaleX(0.3); }
+}
+
+@keyframes beeBob {
+  0%, 100% { transform: translateY(var(--altitude, 0px)) rotate(-5deg); }
+  50%       { transform: translateY(calc(var(--altitude, 0px) - 8px)) rotate(5deg); }
+}
+
+@keyframes raindrop {
+  0%   { transform: translateY(var(--altitude, 0px)); opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateY(calc(var(--altitude, 0px) + 50px)); opacity: 0; }
+}
+
+@keyframes grassSway {
+  0%, 100% { transform: rotate(-5deg); transform-origin: bottom; }
+  50%       { transform: rotate( 5deg); transform-origin: bottom; }
+}
+
+@keyframes wormWiggle {
+  0%, 100% { transform: rotate(-6deg) scaleX(1);    }
+  50%       { transform: rotate( 6deg) scaleX(1.08); }
+}
+
+@keyframes sunPulse {
+  0%, 100% { transform: translateY(var(--altitude, 0px)) scale(1)   rotate(0deg);  }
+  50%       { transform: translateY(var(--altitude, 0px)) scale(1.1) rotate(10deg); }
+}
+
+@keyframes butterflyFloat {
+  0%   { transform: translateY(var(--altitude, 0px)) translateX(0px);  }
+  25%  { transform: translateY(calc(var(--altitude, 0px) - 12px)) translateX(10px); }
+  50%  { transform: translateY(calc(var(--altitude, 0px) - 6px))  translateX(20px); }
+  75%  { transform: translateY(calc(var(--altitude, 0px) - 16px)) translateX(10px); }
+  100% { transform: translateY(var(--altitude, 0px)) translateX(0px);  }
+}
+
+@keyframes waterRipple {
+  0%   { transform: translateY(var(--altitude, 0px)) scale(0.8); opacity: 0.7; }
+  100% { transform: translateY(var(--altitude, 0px)) scale(1.4); opacity: 0; }
+}
+
+
+/* ── Effect wrapper elements ── */
+.butterfly-wrap {
+  position: absolute;
+  animation: butterflyFloat 4s ease-in-out infinite;
+  pointer-events: none;
+}
+.butterfly-wing {
+  animation: butterflyFlap 0.35s ease-in-out infinite alternate;
+  display: inline-block;
+}
+.bee-wrap {
+  position: absolute;
+  animation: beeBob 2.2s ease-in-out infinite;
+}
+.sun-wrap {
+  position: absolute;
+  animation: sunPulse 3s ease-in-out infinite;
+}
+.water-drop {
+  position: absolute;
+  animation: raindrop 1.8s ease-in infinite;
+}
+.leaf-float {
+  position: absolute;
+  font-size: 1rem;
+  animation: floatLeaf var(--dur, 5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+.ground {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 10px;
+  background: linear-gradient(180deg, #2d6a4f, #1a3d28);
+  border-radius: 5px 5px 0 0;
+}
+
+
+/* ============================================================
+   SCROLL-PROGRESS VINE — left edge of page
+   ============================================================ */
+.vine-track {
+  position: fixed;
+  left: 0; top: 68px;
+  width: 6px;
+  height: calc(100vh - 68px);
+  background: rgba(45, 106, 79, 0.10);
+  z-index: 3;
+  border-radius: 0 3px 3px 0;
+}
+.vine-bar {
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #52b788, #2d6a4f, #1a3d28);
+  border-radius: 0 3px 3px 0;
+  transition: height 0.12s linear;
+  position: relative;
+}
+.vine-bar::after {
+  content: '🍃';
+  position: absolute;
+  bottom: -12px;
+  left: -6px;
+  font-size: 1.05rem;
+  line-height: 1;
+  pointer-events: none;
+}
+@media (max-width: 960px) { .vine-track { display: none; } }
+
+
+/* ── About note box ── */
+.about-note {
+  text-align: center;
+  padding: 32px 24px;
+  background: var(--c-green-light, #e8f5e3);
+  border-radius: 18px;
+  margin-top: 52px;
+  border: 1px solid rgba(61,122,53,.2);
+}
+.about-note p      { color: var(--c-text-mid, #4a5568); }
+.about-note strong { color: var(--c-forest, #1a3d28); }

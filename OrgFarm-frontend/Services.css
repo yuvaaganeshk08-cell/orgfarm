@@ -1,0 +1,589 @@
+/*
+  ═══════════════════════════════════════════════════════
+  OrgFarm — Services.css
+  Services page specific styles (extends CssSheet.css)
+  ═══════════════════════════════════════════════════════
+*/
+
+
+/* ── SEARCH PANEL ──────────────────────────────────── */
+
+/* Raised card that overlaps the hero */
+.search-wrapper {
+  max-width: 960px;
+  margin: 1.5rem auto 0;
+  padding: 0 20px;
+  position: relative;
+  z-index: 20;
+}
+
+.search-container {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 48px rgba(26,61,40,0.16);
+  padding: 28px 32px;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Field group inside search bar */
+.search-field-group {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.search-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-light);
+}
+
+/* Styled select dropdown */
+.search-select {
+  border: 1.5px solid #ddd5c0;
+  border-radius: var(--radius-md);
+  padding: 11px 36px 11px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.93rem;
+  color: var(--text-dark);
+  background: var(--cream);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  /* Custom dropdown arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237a8694' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+
+.search-select:focus {
+  outline: none;
+  border-color: var(--green-soft);
+  box-shadow: 0 0 0 3px rgba(82,183,136,0.14);
+}
+
+/* Search button */
+.search-btn {
+  background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 12px 28px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(45,106,79,0.3);
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.search-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(45,106,79,0.4);
+  filter: brightness(1.06);
+}
+
+.search-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(45,106,79,0.25);
+}
+
+#search-panel,
+#helplines,
+#results-section {
+  scroll-margin-top: 92px;
+}
+
+.quick-nav-wrapper {
+  max-width: 960px;
+  margin: 18px auto 0;
+  padding: 0 20px;
+}
+
+.quick-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  background: rgba(245, 239, 222, 0.78);
+  border: 1px solid rgba(45,106,79,0.16);
+  box-shadow: 0 6px 24px rgba(26,61,40,0.1);
+  backdrop-filter: blur(4px);
+}
+
+.quick-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--forest);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(45,106,79,0.14);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.quick-nav a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(45,106,79,0.18);
+  background: #f8fff7;
+}
+
+.quick-nav .quick-call-link {
+  margin-left: auto;
+  background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+  color: #fff;
+  border-color: transparent;
+}
+
+.call-support-wrapper {
+  max-width: 960px;
+  margin: 18px auto 0;
+  padding: 0 20px;
+}
+
+.call-support-card {
+  background: linear-gradient(120deg, rgba(45,106,79,0.1), rgba(82,183,136,0.12));
+  border: 1px solid rgba(45,106,79,0.2);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.call-support-copy h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--forest);
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.call-support-copy p {
+  font-size: 0.86rem;
+  color: var(--text-mid);
+  margin: 0;
+}
+
+.call-support-topics {
+  margin-top: 7px;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+.call-support-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 206px;
+}
+
+.call-support-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+  color: #fff;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 11px 16px;
+  box-shadow: 0 4px 14px rgba(45,106,79,0.28);
+  transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.call-support-link:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 6px 18px rgba(45,106,79,0.36);
+}
+
+.call-support-link.alt {
+  background: #ffffff;
+  color: var(--forest);
+  border: 1px solid var(--border-deep);
+  box-shadow: none;
+}
+
+.call-support-link.alt:hover {
+  background: var(--green-pale);
+}
+
+.helpline-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.helpline-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.helpline-item h4 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  color: var(--forest);
+  font-size: 0.96rem;
+  line-height: 1.35;
+}
+
+.helpline-item p {
+  margin: 0;
+  color: var(--text-mid);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.helpline-item a {
+  color: var(--green-mid);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.helpline-item a:hover {
+  text-decoration: underline;
+}
+
+.quick-nav a:focus-visible,
+.call-support-link:focus-visible,
+.helpline-item a:focus-visible,
+.btn-map-link:focus-visible,
+.btn-call-link:focus-visible {
+  outline: 3px solid rgba(82,183,136,0.4);
+  outline-offset: 2px;
+}
+
+
+/* ── RESULTS AREA ──────────────────────────────────── */
+.results-wrapper {
+  max-width: 1100px;
+  margin: 40px auto 80px;
+  padding: 0 20px;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.results-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.results-count {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+
+/* ── CARDS GRID ──────────────────────────────────── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+
+/* ── SERVICE CARD ──────────────────────────────────── */
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: cardReveal 0.4s var(--ease) both;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--card-shadow-lg);
+}
+
+/* Coloured stripe at the top of each card */
+.card-stripe {
+  height: 5px;
+  background: linear-gradient(90deg, var(--green-deep), var(--green-soft));
+}
+
+.card-stripe.seeds     { background: linear-gradient(90deg, var(--gold), #f4a261); }
+.card-stripe.tools     { background: linear-gradient(90deg, #a0522d, #cd6e3a); }
+.card-stripe.pesticide { background: linear-gradient(90deg, #457b9d, #1d3557); }
+.card-stripe.organic   { background: linear-gradient(90deg, var(--green-soft), var(--green-deep)); }
+
+/* Card body */
+.card-body {
+  padding: 20px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Card top row: icon + name + badge */
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.card-icon-circle {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--green-pale);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.card-name-wrap { flex: 1; }
+
+.shop-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+/* Type badge pill */
+.type-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-Fertilizer  { background: #d8f3dc; color: var(--green-deep); }
+.badge-Seeds       { background: #fff3cd; color: #856404; }
+.badge-Tools       { background: #ffe5d9; color: #a0522d; }
+.badge-Pesticide   { background: #dbeafe; color: #1e40af; }
+.badge-Organic,
+.badge-Multi       { background: #d1fae5; color: #065f46; }
+
+/* Card info rows */
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-mid);
+}
+
+.info-icon { font-size: 0.9rem; flex-shrink: 0; opacity: 0.75; }
+
+.info-row a {
+  color: var(--green-mid);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.info-row a:hover { text-decoration: underline; }
+
+.info-call-status {
+  font-size: 0.79rem;
+  color: #3f7f53;
+}
+
+
+/* ── Rating Stars ── */
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.stars-wrap {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  font-size: 0.9rem;
+  color: #d4cfc7;
+}
+
+.star.filled { color: #f59e0b; }
+.star.half   { color: #f59e0b; opacity: 0.5; }
+
+.rating-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.review-count {
+  font-size: 0.77rem;
+  color: var(--text-light);
+}
+
+
+/* ── Card Action Buttons ── */
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.btn-map-link,
+.btn-call-link {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  font-size: 0.83rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-map-link {
+  background: linear-gradient(135deg, var(--green-deep), var(--green-mid));
+  color: white;
+  box-shadow: 0 2px 10px rgba(45,106,79,0.25);
+}
+
+.btn-map-link:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(45,106,79,0.35);
+}
+
+.btn-call-link {
+  background: var(--cream-dark);
+  color: var(--forest);
+  border: 1px solid var(--border-deep);
+}
+
+.btn-call-link:hover {
+  background: var(--green-pale);
+  border-color: var(--green-soft);
+}
+
+
+/* ── Empty / No Results State ── */
+.empty-state {
+  text-align: center;
+  padding: 72px 24px;
+  color: var(--text-light);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--text-mid);
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  font-size: 0.93rem;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .quick-nav {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .quick-nav a,
+  .quick-nav .quick-call-link {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .search-container {
+    flex-direction: column;
+    padding: 20px;
+    gap: 12px;
+  }
+
+  .search-field-group { width: 100%; }
+
+  .search-btn { width: 100%; }
+
+  .call-support-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .call-support-actions {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .call-support-link {
+    width: 100%;
+  }
+
+  .cards-grid { grid-template-columns: 1fr; }
+}
